@@ -39,6 +39,7 @@ function _number(inside) {
 function initUI() {
     elms.currencies = $("#currencies");
     registerHorizontalScrollWheel(elms.currencies);
+    registerHorizontalScrollDrag(elms.currencies);
     let hozHolder;
     elms.currencies.append(elms.currencies.$moneyExp = hozHolder = $make("div.hoz-group.margin-bottom"));
     hozHolder.append(elms.currencies.$money = createCurrencyUI("money"));
@@ -61,10 +62,14 @@ function initUI() {
     elms.sidebar = $("#sidebar");
 
     elms.draw = $("#draw-button");
+    if (game.drawPref.faction) elms.draw.classList.add("f-" + game.drawPref.faction);
     elms.draw.onclick = onDrawButtonClick;
     elms.draw.$action = $("#draw-button-action");
     elms.draw.$amount = $("#draw-button-amount");
+
     elms.draw.insertAdjacentElement("afterend", elms.currencies.$energy = createCurrencyUI("energy"));
+    elms.currencies.$energy.prepend(elms.currencies.$energy.$bar = $make("span.capacity-bar"));
+
     elms.draw.$options = $("#draw-options");
     elms.draw.$options.append(elms.draw.$factionPicker = hozHolder = createChoiceGroup({
         "": $icon("tabler:circle-dashed"),
@@ -74,7 +79,9 @@ function initUI() {
         "sun": $icon(currencies.sun.icon),
         "moon": $icon(currencies.moon.icon),
     }, game.drawPref.faction, (x) => {
+        if (game.drawPref.faction) elms.draw.classList.remove("f-" + game.drawPref.faction);
         game.drawPref.faction = x;
+        if (x) elms.draw.classList.add("f-" + x);
         saveGame();
     }))
     hozHolder.classList.add("faction-picker");
@@ -257,7 +264,6 @@ function registerInfoButton(elm, text) {
 function registerHorizontalScrollWheel(elm) {
     elm.addEventListener("wheel", (e) => {
         if (elm.scrollWidth > elm.clientWidth && elm.scrollHeight <= elm.clientHeight && !e.shiftKey) {
-            console.log("scrolling", elm)
             e.preventDefault();
             let now = Date.now();
             let lastScroll = now - elm._scroll?.scrollTime < 100 ? elm._scroll.scrollTarget : elm.scrollLeft;
@@ -272,6 +278,37 @@ function registerHorizontalScrollWheel(elm) {
             }
             console.log("scrolling", elm, "to", scrollTarget)
         }
+    })
+}
+
+/** @param {HTMLElement} elm */
+function registerHorizontalScrollDrag(elm) {
+    let pointerDownPos = { x: 0, y: 0 }
+    let pointerDownLeft = 0
+    let dragging = false, dragged = false;
+    elm.addEventListener("pointerdown", (e) => {
+        if (e.pointerType != "touch") {
+            elm.classList.add("scroll-dragging");
+            dragging = true;
+            dragged = false;
+            pointerDownPos.x = e.clientX
+            pointerDownPos.y = e.clientY
+            pointerDownLeft = elm.scrollLeft;
+        }
+    })
+    elm.addEventListener("pointermove", (e) => {
+        if (dragging && (dragged || Math.abs(pointerDownPos.x - e.clientX) > 5)) {
+            dragged = true;
+            let scrollTarget = pointerDownLeft + pointerDownPos.x - e.clientX;
+            elm.scrollTo({
+                left: scrollTarget
+            })
+            elm.setPointerCapture(e);
+        }
+    })
+    elm.addEventListener("pointerup", (e) => {
+        elm.classList.remove("scroll-dragging");
+        dragging = false;
     })
 }
 
@@ -383,6 +420,16 @@ function createSliderGroup(min, max, step, value, onChange, displayFunc) {
 
     update(value);
     return div;
+}
+
+function createSaveSummary(save, holder) {
+    function makeSummaryEntry(title, content) {
+        let entry = $make("div", $make("span", title), $make("span.number", content));
+        holder.append(entry);
+    }
+    makeSummaryEntry(str.stats.general.items.timePlayed.name(), format.time(save.stats.timePlayed));
+    if (save.stats.accountsSold) makeSummaryEntry(str.stats.legacy.items.accountsSold.name(), format(save.stats.accountsSold, 0, 13));
+    makeSummaryEntry(verbify(str.stats.cards.items.cardsDrawn.name()), format(save.stats.cardsDrawn, 0, 13));
 }
 
 /** @type {RegExp} */

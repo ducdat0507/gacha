@@ -1,10 +1,17 @@
 let cloud = {};
 
+const HOME_DOMAINS = ["duducat.moe", "ducdat0507.github.io"]
+
 function initCloud() {
-    if (!document.referrer) {
-        console.error(`document.referrer is empty, how`)
-    } else if (new URL(document.referrer).hostname == "galaxy.click") {
+    let ancestor = document.referrer;
+    if (window.location.ancestorOrigins) ancestor = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1];
+
+    if (!ancestor) {
+        console.error(`ancestor is empty, how`)
+    } else if (new URL(ancestor).hostname == "galaxy.click") {
         initGalaxyAPI();
+    } else if (new URL(ancestor).hostname == "newgrounds.com") {
+        initNewgroundsAPI();
     }
 }
 
@@ -42,6 +49,7 @@ function initGalaxyAPI() {
 
     cloud.type = "galaxy";
     cloud.state = {};
+    cloud.maxSaveSlots = 11;
     cloud.listSaves = () => send({
         action: "save_list",
     }).then((data) => {
@@ -57,8 +65,7 @@ function initGalaxyAPI() {
                 id,
                 timestamp,
                 summary,
-                length: length,
-                data: data.content
+                length: length
             }]
         }))
     });
@@ -92,6 +99,10 @@ function initGalaxyAPI() {
         if (data.error) throw new Error(data.message);
         return true;
     });
+}
+
+function initNewgroundsAPI() {
+
 }
 
 class NoAccountError extends Error {}

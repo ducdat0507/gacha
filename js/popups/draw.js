@@ -71,7 +71,7 @@ popups.draw = {
         close.onclick = () => {
             let state = popups.draw.state;
 
-            if (game.stats.cardsDrawn >= MAX_CARDS && !game.badges[31]) {
+            if (game.stats.cardsDrawn >= effects.legacyMinDraws && !game.badges[31]) {
                 awardBadge(31);
                 awardShow(2);
                 saveGame();
@@ -173,7 +173,7 @@ popups.draw = {
         emit("card-update");
 
         // Don't save game if the first endgame occurs
-        if (game.stats.cardsDrawn >= MAX_CARDS && !game.badges[31]) return;
+        if (game.stats.cardsDrawn >= effects.legacyMinDraws && !game.badges[31]) return;
         if (!popups.draw.state.canSave) return;
         saveGame();
     },

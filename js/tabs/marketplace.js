@@ -20,6 +20,7 @@ tabs.marketplace = {
         });
         tabButtons.className = "tab-buttons";
         registerHorizontalScrollWheel(tabButtons);
+        registerHorizontalScrollDrag(tabButtons);
         holder.append(tabButtons);
 
         let content = this.elms.content = $make("div.subtab-content");
@@ -40,7 +41,7 @@ tabs.marketplace = {
     
     rebuildUI() {
         this.elms.tabButtons.style.display = (
-            game.stats.accountsSold > 0 || game.stats.cardsDrawn >= MAX_CARDS
+            game.stats.accountsSold > 0 || game.stats.cardsDrawn >= effects.legacyMinDraws
         ) ? "" : "none";
 
         this.elms.content.setAttribute("tab-name", str.tabs.marketplace.subtabs[this.subtab]());
@@ -77,6 +78,7 @@ tabs.marketplace = {
             list = this.elms.cardList = $make("div.card-list");
             list.$cards = [];
             content.append(list.$placeholder = $make("div.note-container", str.tabs.common.strings.nothing()));
+            list.$placeholder.append(list.$placeholderState = $make("div.hint"))
             content.append(list);
         } else if (this.subtab == "meta") {
             content.append($makeHTML("h3.section-header", i18n.headers.accountMarket()));
@@ -111,7 +113,7 @@ tabs.marketplace = {
     },
     updateUI() {
         this.elms.tabButtons.style.display = (
-            game.stats.accountsSold > 0 || game.stats.cardsDrawn >= MAX_CARDS
+            game.stats.accountsSold > 0 || game.stats.cardsDrawn >= effects.legacyMinDraws
         ) ? "" : "none";
 
         let content = this.elms.content;
@@ -170,7 +172,7 @@ tabs.marketplace = {
             }
             
         } else if (this.subtab == "meta") {
-            if (game.stats.cardsDrawn >= MAX_CARDS) {
+            if (game.stats.cardsDrawn >= effects.legacyMinDraws) {
                 let sellValue = getSellValue();
                 this.elms.accountSell.$info.innerHTML = `
                     <p>${i18n.strings.sellAccount_gain()}</p>
@@ -185,7 +187,7 @@ tabs.marketplace = {
                 this.elms.accountSell.$button.innerHTML = _icon("fluent-emoji-high-contrast:money-with-wings") + " " + i18n.strings.sellAccount_action();
             } else {
                 this.elms.accountSell.$info.innerHTML = `
-                    <p>${verbify(i18n.strings.sellAccount_req(_number(format(MAX_CARDS, 0, 11))))}</p>
+                    <p>${verbify(i18n.strings.sellAccount_req(_number(format(effects.legacyMinDraws, 0, 11))))}</p>
                 `;
 
                 this.elms.accountSell.$button.classList.remove("value");
@@ -217,7 +219,15 @@ tabs.marketplace = {
             delete this.cards[card];
         }
 
-        list.$placeholder.style.display = cardList.length > 0 ? "none" : "";
+        let needsPlaceholder = cardList.length <= 0;
+        list.$placeholder.style.display = needsPlaceholder ? "" : "none";
+        if (needsPlaceholder) {
+            if (!game.cards.standard?.ssr) {
+                list.$placeholderState.innerText = str.tabs.marketplace.strings.cardHint_standard_1();
+            } else {
+                list.$placeholderState.innerHTML = str.tabs.marketplace.strings.cardHint_standard_done(_number(format(effects.maxCards, 0, 13)));
+            }
+        }
     },
     makeCard(pack, rarity, id) {
         let listId = pack + " " + rarity + " " + id;

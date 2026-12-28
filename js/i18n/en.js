@@ -132,7 +132,10 @@ let i18nDefault = i18nStrings.en = {
         chance: {
             fraction: "{0} in {1}",
             percent: "{0}%"
-        }
+        },
+        progress: {
+            amount: "{0} / {1}",
+        },
     },
 
     /** 
@@ -195,6 +198,9 @@ let i18nDefault = i18nStrings.en = {
                 cinema: "Absolute Cinema",
             },
             strings: {
+                cardHint_standard_1: "(More things might appear when a new rarity is discovered...)",
+                cardHint_standard_done: "(You've seen them all... go for the {0} card drawn!)",
+
                 sellAccount: "Account Adoption Service",
                 sellAccount_desc: "We buy gacha game accounts for competitive prices!",
                 sellAccount_gain: "You'll gain:",
@@ -226,7 +232,9 @@ let i18nDefault = i18nStrings.en = {
             },
             strings: {
                 badges: "Badges",
+                badges_obtained: "Obtained",
                 story: "Story",
+                story_seen: "Seen",
             }
         },
         options: {
@@ -256,6 +264,7 @@ let i18nDefault = i18nStrings.en = {
                 updateRate: "Update Rate",
                 confirm: "Confirmations",
                 notation: "Number Format",
+                chanceNotation: "Chance Format",
                 verb: "Verb",
                 cardImages: "Card Images",
                 cardSize: "Card Size",
@@ -275,7 +284,8 @@ let i18nDefault = i18nStrings.en = {
                     manualSave: "Manual Save",
                     importExport: "Import/Export Save",
                     hardReset: "Hard Reset",
-                    checkSaves: "Check Saves",
+                    checkSaves: "Check for Updates",
+                    saveList: "Manage Saves",
                     about: "About & Credits", 
                     john: "johnvertisement",
                 },
@@ -294,7 +304,12 @@ let i18nDefault = i18nStrings.en = {
                     alphabet: "Alphabet",
                     chinese: "Chinese",
                     korean: "Korean",
-                }
+                },
+                chanceNotation: {
+                    default: "Automatic",
+                    percentage: "Percentage",
+                    odds: "Odds",
+                },
             },
             strings: {
                 save_recent: "(game saved)",
@@ -305,6 +320,10 @@ let i18nDefault = i18nStrings.en = {
                 cloud_status_saving: "(saving...)",
                 cloud_status_loading: "(loading...)",
                 cloud_status_checking: "(checking...)",
+
+                cloud_unavailable: "Cloud save is not available in this platform",
+                cloud_unavailable_desc: "Play on these locations to get cloud save functionalities:",
+                cloud_location_galaxy: "Play on galaxy.click",
 
                 language_desc: "Languages other than English may not be 100% finished or accurate.",
                 notation_desc: "Change how large numbers are expressed in the game. The “Default” number format is based on the current language.",
@@ -427,6 +446,7 @@ let i18nDefault = i18nStrings.en = {
         skill: {
             strings: {
                 skill: "(skill)",
+                stack: "({0} stock)",
                 skill_locked: "This skill is locked",
 
                 action_activate: "Activate",
@@ -448,6 +468,12 @@ let i18nDefault = i18nStrings.en = {
         buff: {
             strings: {
                 buff: "(buff)",
+            }
+        },
+        detail: {
+            strings: {
+                base: "Base",
+                final: "Total",
             }
         },
         ad: {
@@ -523,6 +549,8 @@ let i18nDefault = i18nStrings.en = {
             import_confirm_cloudcheck_desc: "The save on the cloud seems to be older than the current local save. Would you like to import the cloud save?",
             import_confirm_cloudavail_title: "Cloud save available!",
             import_confirm_cloudavail_desc: "There is a cloud save available. Would you like to import it?",
+            import_confirm_cloudload_title: "Load this cloud save?",
+            import_confirm_cloudload_desc: "Would you like to load this cloud save? Your current game will be overridden!",
             import_confirm_action_no: "No, go back",
             import_confirm_action_yes: "Yes, import save",
 
@@ -547,6 +575,37 @@ let i18nDefault = i18nStrings.en = {
             opt_keepPrefs_noteReset: "(Note: preferences that are bound to an unlockable will be reset to default values)",
             opt_keepPrefs_noteImport: "(Note: preferences that are bound to an unlockable will be reset to default values if said unlockable is not present in the new save)",
         },
+        savelist: {
+            title: "Manage Cloud Saves",
+            strings: {
+                busy: "Retrieving saves...",
+
+                slotNumber: "Slot #{0}",
+                slotAuto: "Autosave",
+                slotEmpty: "Empty slot",
+
+                lastSaved: "(last saved {0} ago)",
+
+                action_save: "Save",
+                action_load: "Load",
+                action_delete: "Delete",
+
+                override_title: "Override save?",
+                override_desc: "Do you want to override the save file on slot #{0}? What was previously there will be lost!",
+                override_action_no: "No, go back",
+                override_action_yes: "Yes, override save",
+
+                delete_title: "Delete save?",
+                delete_desc: "Do you want to delete the save file on slot #{0}? It'll be gone forever!",
+                delete_action_no: "No, go back",
+                delete_action_yes: "Yes, delete save",
+
+                busy_saving: "Saving to cloud...",
+                busy_loading: "Loading from cloud...",
+                busy_deleting: "Deleting save...",
+                busy_desc: "(don't close the game in the process)",
+            },
+        },
         about: {
             blabs: [
                 "(because we can't help ourselves from inflating free {draw} counts)",
@@ -558,8 +617,9 @@ let i18nDefault = i18nStrings.en = {
                 "(truly a bulktastic game)",
             ],
             strings: {
-                game: "Game by {0}",
-                openSource: "This game is licensed under <b>MIT License</b>",
+                game: "Created by {0}",
+                openSource: "This game is licensed to you under the <b>GNU General Public License</b>",
+                openSource_foot: "(feel free to modify and publish it as long as you allow other people to do so)",
                 viewLicense: "View license",
                 viewSource: "View source code",
                 libs: "Libraries used:",
@@ -693,22 +753,22 @@ let i18nDefault = i18nStrings.en = {
                 },
                 n1: {
                     name: "A Single Dot",
-                    desc: "Gain {+0} points per {draw}.",
+                    desc: "Gain {+0} points per card {drawn}.",
                     quote: "ここにいる"
                 },
                 n2: {
                     name: "Half A Dot",
-                    desc: "Randomly gain zero to {+0} points per {draw}.",
+                    desc: "Randomly gain zero to {+0} points per card {drawn}.",
                     quote: "To explain what half a dot even is, we'll need to talk about parallel universes-"
                 },
                 n3: {
                     name: "Card Pack",
-                    desc: "{+0} base bulk. Base bulk increase the amount of {draws} you make at once.",
+                    desc: "{+0} base bulk. Base bulk increase the amount of cards you {draw} at once.",
                     quote: "Well, if you want to use up all of those one trillion card {draws} you'll need to start {drawing} multiple of them at once, you know?"
                 },
                 n4: {
                     name: "Self-Filling Pack",
-                    desc: "{+0} bulk power. Bulk power passively generates bulk energy.",
+                    desc: "{+0} bulk power. Bulk power passively generates bulk energy which translates to additional {draw} bulk.",
                     quote: "Incremental games, also known as idle games"
                 },
                 n5: {
@@ -724,7 +784,7 @@ let i18nDefault = i18nStrings.en = {
                 n7: {
                     name: "Fast Delivery",
                     desc: "{+0%} pack cooldown speed.",
-                    quote: "Restock faster with our new fast delivery service — applied to all orders 1 card and above!",
+                    quote: "Restock faster with our new fast delivery service—applied to all orders 1 card and above!",
                 },
                 c1: {
                     name: "In-Game Shop",
@@ -761,7 +821,7 @@ let i18nDefault = i18nStrings.en = {
                 n3: {
                     name: "Card Opener Factory",
                     desc: "{+0%} bulk power, but {+1%} cooldown duration.",
-                    quote: "Produces large quantity of card openers"
+                    quote: "Produces large quantities of card openers"
                 },
                 n3b: {
                     name: "Recycling",
@@ -781,7 +841,7 @@ let i18nDefault = i18nStrings.en = {
                 n4b: {
                     name: "Flip Attack",
                     desc: "{+0%} card revealing speed.",
-                    quote: "Reverse card, block, draw 4"
+                    quote: "Reverse order, block, draw 4"
                 },
                 n5a: {
                     name: "Trending",
@@ -964,7 +1024,7 @@ let i18nDefault = i18nStrings.en = {
                 },
                 n1d2: {
                     name: "Black Fridays",
-                    desc: "Gain more Points based on the total amount of level ups made with pick-it Premium.<br>(Currently: {0} times ⇒ {+1%} point gain)",
+                    desc: "Gain more Points based on the sum of all your cards' levels.<br>(Currently: {0} times ⇒ {+1%} point gain)",
                     quote: "Buy them while the sale still lasts!"
                 },
                 n1e: {
@@ -989,7 +1049,7 @@ let i18nDefault = i18nStrings.en = {
                 },
                 s_fire_2: {
                     name: "Explosion Mastery",
-                    desc: "<b>Burst</b> skill gains an additional {+0s} time skip per trigger every time you use this skill.<br>(Currently: {1} times ⇒ {+2s} time skip)",
+                    desc: "<b>Burst</b> skill gains additional time skip per trigger every time you use this skill.<br>(Currently: {1} times ⇒ {+2s} time skip)",
                     quote: "*particle accelerator noises*"
                 },
                 s_water: {
@@ -1051,7 +1111,7 @@ let i18nDefault = i18nStrings.en = {
                 },
                 n1a: {
                     name: "Multi-Fire",
-                    desc: "Allow stacking of <b>Burst</b> skills, up to {0} uses at once.",
+                    desc: "Allow stocking of <b>Burst</b> skills, up to {0} uses at once.",
                     quote: "Over 9000 revolutions per second"
                 },
                 n1a1: {
@@ -1114,7 +1174,7 @@ let i18nDefault = i18nStrings.en = {
                 zip: {
                     name: "StackRAR",
                     desc: "Group together duplicate cards in the {draw} view, though the compression halves your card revealing speed in the process. Also remove the <span class='number'>100</span> bulk {draw} limit.",
-                    quote: "Please note that StackRAR is not a free card. After a 40 day trial period you must either buy a license or burn this card off of your collection"
+                    quote: "Please note that StackRAR is not a free card. After a 40-day trial period you must either buy a license or burn this card off of your collection"
                 },
                 shred: {
                     name: "Shredder",
@@ -1128,7 +1188,7 @@ let i18nDefault = i18nStrings.en = {
                 },
                 faction: {
                     name: "Overused Faction System",
-                    desc: "Unlock Factions. Use factioned {draws} to get factioned currencies and faction-specific cards.<br>Note: Faction currencies can sometimes shy away from appearing.",
+                    desc: "Unlock Factions. Use factioned {draws} for a chance to get factioned currencies and faction-specific cards.",
                     quote: "Long ago, the five factions lived together in harmony. Then, everything changed when the fire faction attacked."
                 },
                 pickit: {
@@ -1147,13 +1207,18 @@ let i18nDefault = i18nStrings.en = {
                     desc: "Unlock the ability to view your card collection progress on the Collection tab.",
                     quote: "The irisVision works by searching the online database of the game for any cards that is available in the object pool. You *could* just look these info up on the internet yourself but you wouldn't get any side-effect bonuses from <rarity rarity='ssr'></rarity> Royal Junk and similar cards that way so..."
                 },
+                detail: {
+                    name: "Third Eye Vision",
+                    desc: "Allow you to view breakdown of some stats for modifiers. Also unlocks some additional stats.",
+                    quote: "I know all the cards and what they do"
+                },
                 skills: {
                     name: "Combo",
                     desc: "Unlock active skills. (Individual skills are unlocked through factioned {drawing}.)",
                     quote: "↑↑↓↓←→←→BA"
                 },
                 skills2: {
-                    name: "Incantation-less Magic Pack",
+                    name: "Incantation-less Magic",
                     desc: "Unlock cards that reduce cooldowns of skills.",
                     quote: "Did you know that the earlier you learn incantation-less magic the easier it is to do it?"
                 }
@@ -1243,23 +1308,23 @@ let i18nDefault = i18nStrings.en = {
     skills: {
         fire: {
             name: "Burst",
-            desc: "Instantly gain {0} worth of bulk energy.",
+            desc: "Instantly gain {0} worth of bulk energy (excluding bonus energy speed effects).",
         },
         water: {
             name: "Freeze Drop",
-            desc: "Increase the bulk energy cap by {0} until the next {draw}, but increase its cooldown by {1}.",
+            desc: "Increase the bulk energy cap by {0} until the next {draw}, but increase that {draw}'s cooldown by {1}.",
         },
         leaf: {
             name: "Fertilizer",
-            desc: "Increase all shred multiplier per rarity increase by {0} for the next {draw}.",
+            desc: "Increase all shred multiplier per rarity increase of the next {draw} by {0}.",
         },
         sun: {
             name: "Photosynthesis",
-            desc: "Increase faction power gain by {0} for the next {draw}, but decrease point and shred gain by {1}."
+            desc: "Increase faction power gain of the next {draw} by {0}, but decrease point and shred gain by {1}."
         },
         moon: {
             name: "Simplification",
-            desc: "Increase point gain by {0} for the next {draw}, but decrease faction power gain by {1}."
+            desc: "Increase point gain of the next {draw} by {0}, but decrease faction power gain by {1}."
         },
     },
 
@@ -1331,8 +1396,14 @@ let i18nDefault = i18nStrings.en = {
                 bulkMult: {
                     name: "Card multiplier",
                 },
+                conditionalMult: {
+                    name: "Card conditional mult",
+                },
                 energySpeed: {
                     name: "Bonus energy speed",
+                },
+                energyCap: {
+                    name: "Energy capacity",
                 },
                 cardRChance: {
                     name: "<rarity rarity='r'></rarity> appear chance",
@@ -1415,6 +1486,21 @@ let i18nDefault = i18nStrings.en = {
                 calc: {
                     name: "Gain on {draw}",
                 },
+                fireDrawMult: {
+                    name: "Fire card bonus",
+                },
+                waterDrawMult: {
+                    name: "Water card bonus",
+                },
+                leafDrawMult: {
+                    name: "Leaf card bonus",
+                },
+                sunDrawMult: {
+                    name: "Sun card bonus",
+                },
+                moonDrawMult: {
+                    name: "Moon card bonus",
+                },
             }
         },
         skills: {
@@ -1423,17 +1509,77 @@ let i18nDefault = i18nStrings.en = {
                 fireUse: {
                     name: "“Burst” uses",
                 },
+                fireCooldown: {
+                    name: "Cooldown",
+                },
+                fireSkip: {
+                    name: "Skip amount",
+                },
+                fireStack: {
+                    name: "Max stack",
+                },
                 waterUse: {
                     name: "“Freeze Drop” uses",
+                },
+                waterCooldown: {
+                    name: "Cooldown",
+                },
+                waterGain: {
+                    name: "Energy cap mult",
+                },
+                waterWait: {
+                    name: "Cooldown mult",
+                },
+                waterCard: {
+                    name: "Card mult",
+                },
+                waterCard2: {
+                    name: "Cap reach bonus",
+                },
+                waterSpeed: {
+                    name: "Energy speed",
                 },
                 leafUse: {
                     name: "“Fertilizer” uses",
                 },
+                leafCooldown: {
+                    name: "Cooldown",
+                },
+                leafMult: {
+                    name: "Rarity mult",
+                },
+                leafMultCrown: {
+                    name: "Crown mult",
+                },
+                leafMultBase: {
+                    name: "Base mult",
+                },
                 sunUse: {
                     name: "“Photosynthesis” uses",
                 },
+                sunCooldown: {
+                    name: "Cooldown",
+                },
+                sunBuff: {
+                    name: "Buff mult",
+                },
+                sunDebuff: {
+                    name: "Debuff mult",
+                },
+                sunDup: {
+                    name: "Stick chance",
+                },
                 moonUse: {
                     name: "“Simplification” uses",
+                },
+                moonCooldown: {
+                    name: "Cooldown",
+                },
+                moonBuff: {
+                    name: "Buff mult",
+                },
+                moonDebuff: {
+                    name: "Debuff mult",
                 },
                 reaction: {
                     name: "Skill reactions",
@@ -1473,15 +1619,15 @@ let i18nDefault = i18nStrings.en = {
     */
     badges: {
         11: {
-            name: "Another Gacha Game to the Pile",
+            name: "Another gacha game to the pile",
             desc: "{Draw} cards for the first time.",
         },
         12: {
-            name: "Four-Leaf Clover",
+            name: "Four-leaf clover",
             desc: "Obtain an <rarity rarity='r'></rarity> card.",
         },
         13: {
-            name: "Luck or Dedication?",
+            name: "Luck or dedication?",
             desc: "Obtain an <rarity rarity='sr'></rarity> card.",
         },
         14: {
@@ -1497,7 +1643,7 @@ let i18nDefault = i18nStrings.en = {
             desc: "View your badges in-game.",
         },
         22: {
-            name: "Polar Opposites",
+            name: "Polar opposites",
             desc: "Create a skill reaction.",
         },
         23: {
@@ -1505,7 +1651,7 @@ let i18nDefault = i18nStrings.en = {
             desc: "Make a no faction {draw} with Photosynthesis active.",
         },
         24: {
-            name: "Safe and Sound",
+            name: "Safe and sound",
             desc: "Manually save your game data to the cloud, or export your save.",
         },
         25: {

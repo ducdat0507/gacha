@@ -13,7 +13,7 @@ const cards = {
                     (level, star) => level ** ((game.cards.standard?.sr?.n1?.stars ?? 0) * .1 + 1) * star,
                 ],
                 effectors: {
-                    points: [priority.additive, (x) => x + fx(0)]
+                    points: [priority.additive, operator.add, () => fx(0)]
                 }
             },
             "n2": {
@@ -25,7 +25,7 @@ const cards = {
                     (level, star) => level ** ((game.cards.standard?.sr?.n2?.stars ?? 0) * .1 + 1) * star,
                 ],
                 effectors: {
-                    pointsExtra: [priority.additive, (x) => x + fx(0)]
+                    pointsExtra: [priority.additive, operator.add, () => fx(0)]
                 }
             },
             "n3": {
@@ -35,7 +35,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    bulk: [priority.additive, (x) => x + fx(0)]
+                    bulk: [priority.additive, operator.add, () => fx(0)]
                 }
             },
             "n4": {
@@ -46,7 +46,7 @@ const cards = {
                     (level, star) => level * star * 5,
                 ],
                 effectors: {
-                    bulkPower: [priority.additive, (x) => x + fx(0)]
+                    bulkPower: [priority.additive, operator.add, () => fx(0)]
                 }
             },
             "n5": {
@@ -57,7 +57,7 @@ const cards = {
                     (level, star) => level * star * 10,
                 ],
                 effectors: {
-                    energyCap: [priority.additive, (x) => x + fx(0)]
+                    energyCap: [priority.additive, operator.add, () => fx(0)]
                 }
             },
             "n6": {
@@ -68,7 +68,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    breakTime: [priority.multiplicative, (x) => x / (1 + fx(0) / 100)]
+                    breakTime: [priority.multiplicative, operator.multiply, () => 1 / (1 + 0.01 * fx(0))]
                 }
             },
             "n7": {
@@ -79,7 +79,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    cooldownTime: [priority.multiplicative, (x) => x / (1 + fx(0) / 100)]
+                    cooldownTime: [priority.multiplicative, operator.multiply, () => 1 / (1 + 0.01 * fx(0))]
                 }
             },
             "c1": {
@@ -98,7 +98,7 @@ const cards = {
                     (level, star) => level * star * 20,
                 ],
                 effectors: {
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)]
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)]
                 }
             },
             "n0b": {
@@ -109,7 +109,7 @@ const cards = {
                     (level, star) => level * star * 20,
                 ],
                 effectors: {
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)]
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)]
                 }
             },
             "n1": {
@@ -119,7 +119,7 @@ const cards = {
                     (level, star) => 40 + level * [0, 10, 20, 40, 80, 160][star],
                 ],
                 effectors: {
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)]
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)]
                 }
             },
             "n1b": {
@@ -131,7 +131,7 @@ const cards = {
                     (level, star) => 25 + level ** (0.9 + star * 0.1) * [0, 25, 50, 100, 180, 250][star],
                 ],
                 effectors: {
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)]
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)]
                 }
             },
             "n2": {
@@ -143,8 +143,8 @@ const cards = {
                     (level, star) => 2 * level,
                 ],
                 effectors: {
-                    bulk: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    cooldownTime: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)],
+                    bulk: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    cooldownTime: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)],
                 }
             },
             "n3": {
@@ -156,8 +156,8 @@ const cards = {
                     (level, star) => 2 * level,
                 ],
                 effectors: {
-                    bulkPower: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    cooldownTime: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)],
+                    bulkPower: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    cooldownTime: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)],
                 }
             },
             "n3b": {
@@ -170,7 +170,7 @@ const cards = {
                     (level, star) => 10 * level * [0, 1, 1.5, 2, 3, 4][star],
                 ],
                 effectors: {
-                    bulkPower: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    bulkPower: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n3c": {
@@ -183,7 +183,7 @@ const cards = {
                     (level, star) => 25 * (level + 1) * [0, 1, 2, 3, 5, 7][star],
                 ],
                 effectors: {
-                    energyCap: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    energyCap: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n4": {
@@ -197,9 +197,9 @@ const cards = {
                     (level, star) => 5 * level,
                 ],
                 effectors: {
-                    bulkMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    cooldownTime: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)],
-                    breakTime: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)],
+                    bulkMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    cooldownTime: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)],
+                    breakTime: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)],
                 }
             },
             "n4b": {
@@ -212,7 +212,7 @@ const cards = {
                     (level, star) => (9 + level) * star,
                 ],
                 effectors: {
-                    revealTime: [priority.multiplicative, (x) => x / (1 + fx(0) / 100)],
+                    revealTime: [priority.multiplicative, operator.multiply, () => 1 / (1 + 0.01 * fx(0))],
                 }
             },
             "n5a": {
@@ -224,7 +224,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    fireGain: [priority.additive, (x) => x + fx(0)],
+                    fireGain: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "n5b": {
@@ -236,7 +236,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    waterGain: [priority.additive, (x) => x + fx(0)],
+                    waterGain: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "n5c": {
@@ -248,7 +248,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    leafGain: [priority.additive, (x) => x + fx(0)],
+                    leafGain: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "n5d": {
@@ -260,7 +260,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    sunGain: [priority.additive, (x) => x + fx(0)],
+                    sunGain: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "n5e": {
@@ -272,7 +272,7 @@ const cards = {
                     (level, star) => level * star,
                 ],
                 effectors: {
-                    moonGain: [priority.additive, (x) => x + fx(0)],
+                    moonGain: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "n6a": {
@@ -284,7 +284,7 @@ const cards = {
                     (level, star) => (level + 5) * (2 ** star) * 0.05,
                 ],
                 effectors: {
-                    adPointBoost: [priority.additive, (x) => x + fx(0)],
+                    adPointBoost: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "n6b": {
@@ -297,7 +297,7 @@ const cards = {
                     (level, star) => (level + 4) * (2 ** star) * 0.05,
                 ],
                 effectors: {
-                    adShredBoost: [priority.additive, (x) => x + fx(0)],
+                    adShredBoost: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "n6c": {
@@ -310,7 +310,7 @@ const cards = {
                     (level, star) => (level + 4) * (2 ** star) * 0.05,
                 ],
                 effectors: {
-                    adFactionBoost: [priority.additive, (x) => x + fx(0)],
+                    adFactionBoost: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "c1": {
@@ -327,7 +327,7 @@ const cards = {
                     (level, star) => 40 + level ** (0.9 + star * 0.1) * [0, 10, 20, 40, 80, 160][star],
                 ],
                 effectors: {
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)]
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)]
                 }
             },
             "n1": {
@@ -353,7 +353,7 @@ const cards = {
                     (level, star) => 10 * level * [0, 2, 3, 5, 8, 12][star],
                 ],
                 effectors: {
-                    energyCap: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    energyCap: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n4a": {
@@ -364,9 +364,9 @@ const cards = {
                     (level, star) => 8 + level * [0, 2, 3, 5, 8, 12][star],
                 ],
                 effectors: {
-                    fireGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    leafGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    fireGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    leafGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n4b": {
@@ -377,9 +377,9 @@ const cards = {
                     (level, star) => 8 + level * [0, 2, 3, 5, 8, 12][star],
                 ],
                 effectors: {
-                    fireGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    waterGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    fireGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    waterGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n4c": {
@@ -390,9 +390,9 @@ const cards = {
                     (level, star) => 8 + level * [0, 2, 3, 5, 8, 12][star],
                 ],
                 effectors: {
-                    leafGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    waterGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    leafGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    waterGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n4d": {
@@ -403,9 +403,9 @@ const cards = {
                     (level, star) => 8 + level * [0, 2, 3, 5, 8, 12][star],
                 ],
                 effectors: {
-                    sunGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    moonGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    sunGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    moonGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n4e": {
@@ -416,9 +416,9 @@ const cards = {
                     (level, star) => 8 + level * [0, 2, 3, 5, 8, 12][star],
                 ],
                 effectors: {
-                    sunGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    moonGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    sunGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    moonGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n5a": {
@@ -431,7 +431,7 @@ const cards = {
                     (level, star) => 1 + level * [0, 0.01, 0.02, 0.03, 0.05, 0.08][star],
                 ],
                 effectors: {
-                    skillFireCooldown: [priority.multiplicative, (x) => x / fx(0)],
+                    skillFireCooldown: [priority.multiplicative, operator.multiply, () => 1 / fx(0)],
                 }
             },
             "n5b": {
@@ -444,7 +444,7 @@ const cards = {
                     (level, star) => 1 + level * [0, 0.01, 0.02, 0.04, 0.07, 0.12][star],
                 ],
                 effectors: {
-                    skillWaterCooldown: [priority.multiplicative, (x) => x / fx(0)],
+                    skillWaterCooldown: [priority.multiplicative, operator.multiply, () => 1 / fx(0)],
                 }
             },
             "n5c": {
@@ -457,7 +457,7 @@ const cards = {
                     (level, star) => 1 + level * [0, 0.01, 0.02, 0.04, 0.08, 0.16][star],
                 ],
                 effectors: {
-                    skillLeafCooldown: [priority.multiplicative, (x) => x / fx(0)],
+                    skillLeafCooldown: [priority.multiplicative, operator.multiply, () => 1 / fx(0)],
                 }
             },
             "n5d": {
@@ -470,7 +470,7 @@ const cards = {
                     (level, star) => 1 + level * [0, 0.01, 0.02, 0.04, 0.07, 0.12][star],
                 ],
                 effectors: {
-                    skillSunCooldown: [priority.multiplicative, (x) => x / fx(0)],
+                    skillSunCooldown: [priority.multiplicative, operator.multiply, () => 1 / fx(0)],
                 }
             },
             "n5e": {
@@ -483,7 +483,7 @@ const cards = {
                     (level, star) => 1 + level * [0, 0.01, 0.02, 0.04, 0.08, 0.16][star],
                 ],
                 effectors: {
-                    skillMoonCooldown: [priority.multiplicative, (x) => x / fx(0)],
+                    skillMoonCooldown: [priority.multiplicative, operator.multiply, () => 1 / fx(0)],
                 }
             },
             "n6a": {
@@ -495,7 +495,7 @@ const cards = {
                     (level, star) => (level ** (0.9 + star * 0.1) + 4) * (2 ** star) * 5,
                 ],
                 effectors: {
-                    adDrawDurationMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    adDrawDurationMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n6b": {
@@ -507,7 +507,7 @@ const cards = {
                     (level, star) => (level + 4) * (star) * 5,
                 ],
                 effectors: {
-                    adTimeDurationMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    adTimeDurationMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "c1": {
@@ -527,7 +527,7 @@ const cards = {
                     (level, star) => level * [0, 1.2, 1.5, 1.8, 2.2, 2.6][star],
                 ],
                 effectors: {
-                    bulkMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)]
+                    bulkMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)]
                 }
             },
             "n0b": {
@@ -539,7 +539,7 @@ const cards = {
                     (level, star) => level * star * 2,
                 ],
                 effectors: {
-                    shredRMult: [priority.multiplicative, (x) => x * fx(0)]
+                    shredRMult: [priority.multiplicative, operator.multiply, () => fx(0)]
                 }
             },
             "n0c": {
@@ -551,7 +551,7 @@ const cards = {
                     (level, star) => level * star * 2,
                 ],
                 effectors: {
-                    shredSRMult: [priority.multiplicative, (x) => x * fx(0)]
+                    shredSRMult: [priority.multiplicative, operator.multiply, () => fx(0)]
                 }
             },
             "n0d": {
@@ -563,7 +563,7 @@ const cards = {
                     (level, star) => level * star * 2,
                 ],
                 effectors: {
-                    shredSSRMult: [priority.multiplicative, (x) => x * fx(0)]
+                    shredSSRMult: [priority.multiplicative, operator.multiply, () => fx(0)]
                 }
             },
             "n1a": {
@@ -575,7 +575,7 @@ const cards = {
                     (level, star) => fx(1) ** (star * .1 + .9),
                 ],
                 effectors: {
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(2) / 100)]
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(2)]
                 }
             },
             "n1b": {
@@ -586,7 +586,7 @@ const cards = {
                     (level, star) => fx(0) ** (star * .2 + 1) * 15,
                 ],
                 effectors: {
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)]
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)]
                 }
             },
             "n1b2": {
@@ -598,7 +598,7 @@ const cards = {
                     (level, star) => fx(0) ** (star * 0.1 + 0.9) * 5,
                 ],
                 effectors: {
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)]
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)]
                 }
             },
             "n1c": {
@@ -608,7 +608,7 @@ const cards = {
                     (level, star) => fx(0) ** (star * .2 + 1) * 40,
                 ],
                 effectors: {
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)]
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)]
                 }
             },
             "n1d": {
@@ -619,7 +619,7 @@ const cards = {
                     (level, star) => fx(0) ** (star * .1 + .9) * 5,
                 ],
                 effectors: {
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)]
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)]
                 }
             },
             "n1d2": {
@@ -628,11 +628,11 @@ const cards = {
                 condition: () => game.stats.autobuyBought > 0,
                 starDiff: 0.5,
                 effects: [
-                    (level, star) => game.stats.autobuyBought,
+                    (level, star) => { let count = getTotalStars("standard"); return count.levels; },
                     (level, star) => fx(0) ** (star * .1 + .9),
                 ],
                 effectors: {
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)]
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)]
                 }
             },
             "n1e": {
@@ -644,7 +644,7 @@ const cards = {
                     (level, star) => fx(0) ** (star * .1 + .9) * 4 * (1.25 ** star),
                 ],
                 effectors: {
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)]
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)]
                 }
             },
             "n2": {
@@ -656,7 +656,7 @@ const cards = {
                     (level, star) => effects.adCooldown * fx(0) / 100,
                 ],
                 effectors: {
-                    adRerollCost: [priority.multiplicative, (x) => x * fx(0) / 100]
+                    adRerollCost: [priority.multiplicative, operator.multiply, () => fx(0) / 100]
                 }
             },
             "s_fire": {
@@ -676,7 +676,7 @@ const cards = {
                     (level, star) => level * [0, 5, 7, 10, 14, 20][star],
                 ],
                 effectors: {
-                    skillFireSkip: [priority.additive, (x) => x + fx(0)]
+                    skillFireSkip: [priority.additive, operator.add, () => fx(0)]
                 }
             },
             "s_fire_2": {
@@ -690,7 +690,7 @@ const cards = {
                     (level, star) => fx(0) * cap(fx(1), 50)
                 ],
                 effectors: {
-                    skillFireSkip: [priority.additive, (x) => x + fx(2)]
+                    skillFireSkip: [priority.additive, operator.add, () => fx(2)]
                 }
             },
             "s_water": {
@@ -711,7 +711,7 @@ const cards = {
                     (level, star) => level * [0, 1, 1.5, 2, 3, 4][star],
                 ],
                 effectors: {
-                    skillWaterCard: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)]
+                    skillWaterCard: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)]
                 }
             },
             "s_water_2": {
@@ -724,8 +724,8 @@ const cards = {
                     (level, star) => 5 * star,
                 ],
                 effectors: {
-                    skillWaterGain: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    skillWaterCard2: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)]
+                    skillWaterGain: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    skillWaterCard2: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)]
                 }
             },
             "s_leaf": {
@@ -745,7 +745,7 @@ const cards = {
                     (level, star) => 1 + level * [0, 0.1, 0.15, 0.2, 0.3, 0.4][star],
                 ],
                 effectors: {
-                    skillLeafMult: [priority.multiplicative, (x) => x * fx(0)]
+                    skillLeafMult: [priority.multiplicative, operator.multiply, () => fx(0)]
                 }
             },
             "s_sun": {
@@ -765,8 +765,8 @@ const cards = {
                     (level, star) => level * [0, 1, 1.5, 2, 3, 4][star],
                 ],
                 effectors: {
-                    skillSunBuff: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    skillSunDebuff: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    skillSunBuff: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    skillSunDebuff: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "s_moon": {
@@ -788,8 +788,8 @@ const cards = {
                     (level, star) => level * 5,
                 ],
                 effectors: {
-                    skillMoonBuff: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    skillMoonDebuff: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)],
+                    skillMoonBuff: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    skillMoonDebuff: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)],
                 }
             },
             "s_moon_2": {
@@ -813,12 +813,12 @@ const cards = {
                     (level, star) => level ** (.1 * star + 0.9) * (2 ** star),
                 ],
                 effectors: {
-                    bulk: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    bulkMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    bulkPower: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    energyCap: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(1) / 100)],
-                    pointsMult: [priority.multiplicative, (x) => x * 1 * fx(2)],
+                    bulk: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    bulkMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    bulkPower: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    energyCap: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(1)],
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(2)],
                 }
             },
             "n1a": {
@@ -829,7 +829,7 @@ const cards = {
                     (level, star) => 1 + star * 2,
                 ],
                 effectors: {
-                    skillFireStack: [priority.additive, (x) => x + fx(0) - 1],
+                    skillFireStack: [priority.additive, operator.add, () => fx(0) - 1],
                 }
             },
             "n1a1": {
@@ -841,8 +841,8 @@ const cards = {
                     (level, star) => level * [0, 5, 7, 10, 14, 20][star] + 10,
                 ],
                 effectors: {
-                    skillFireSkip: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
-                    skillFireCooldown: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    skillFireSkip: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                    skillFireCooldown: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1a0": {
@@ -853,7 +853,7 @@ const cards = {
                     (level, star) => level * [0, 5, 7, 10, 14, 20][star] + 10,
                 ],
                 effectors: {
-                    fireDrawMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    fireDrawMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1b": {
@@ -865,7 +865,7 @@ const cards = {
                     (level, star) => level * [0, 10, 20, 36, 55, 80][star],
                 ],
                 effectors: {
-                    skillWaterSpeed: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    skillWaterSpeed: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1b0": {
@@ -876,7 +876,7 @@ const cards = {
                     (level, star) => level * [0, 5, 7, 10, 14, 20][star] + 10,
                 ],
                 effectors: {
-                    waterDrawMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    waterDrawMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1c1": {
@@ -888,7 +888,7 @@ const cards = {
                     (level, star) => level * [0, 10, 20, 36, 55, 80][star],
                 ],
                 effectors: {
-                    skillLeafMultCrown: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    skillLeafMultCrown: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1c2": {
@@ -900,7 +900,7 @@ const cards = {
                     (level, star) => level * [0, 10, 20, 36, 55, 80][star],
                 ],
                 effectors: {
-                    skillLeafMultBase: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    skillLeafMultBase: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1c0": {
@@ -911,7 +911,7 @@ const cards = {
                     (level, star) => level * [0, 5, 7, 10, 14, 20][star] + 10,
                 ],
                 effectors: {
-                    leafDrawMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    leafDrawMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1d": {
@@ -922,7 +922,7 @@ const cards = {
                     (level, star) => 20 * star,
                 ],
                 effectors: {
-                    skillSunDup: [priority.additive, (x) => x + fx(0) / 100],
+                    skillSunDup: [priority.additive, operator.add, () => fx(0) / 100],
                 }
             },
             "n1d0": {
@@ -933,7 +933,7 @@ const cards = {
                     (level, star) => level * [0, 5, 7, 10, 14, 20][star] + 10,
                 ],
                 effectors: {
-                    sunDrawMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    sunDrawMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1e": {
@@ -945,7 +945,7 @@ const cards = {
                     (level, star) => (game.cards.standard.n.n3.level * game.cards.standard.n.n3.stars) ** fx(0),
                 ],
                 effectors: {
-                    skillMoonBuff: [priority.additive, (x) => x + fx(1)],
+                    skillMoonBuff: [priority.additive, operator.add, () => fx(1)],
                 }
             },
             "n1e0": {
@@ -956,7 +956,7 @@ const cards = {
                     (level, star) => level * [0, 5, 7, 10, 14, 20][star] + 10,
                 ],
                 effectors: {
-                    moonDrawMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    moonDrawMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
         },
@@ -964,16 +964,16 @@ const cards = {
             "zip": {
                 available: () => !hasCard("standard_legacy", "ex", "zip"),
                 crown: true,
-                buyCost: [8000, "points"],
+                buyCost: [2000, "points"],
                 effects: [],
                 effectors: {
-                    revealTime: [priority.multiplicative, (x) => x * 2]
+                    revealTime: [priority.multiplicative, operator.multiply, (x) => 2]
                 }
             },
             "shred": {
                 condition: () => game.cards.standard?.r,
                 crown: true,
-                buyCost: [2500000, "points"],
+                buyCost: [1000000, "points"],
                 effects: [],
                 effectors: {}
             },
@@ -989,13 +989,13 @@ const cards = {
                     () => 30,
                 ],
                 effectors: {
-                    offlineLimit: [priority.additive, (x) => x + fx(1) * 60],
+                    offlineLimit: [priority.additive, operator.add, () => fx(1) * 60],
                 }
             },
             "faction": {
                 condition: () => game.cards.standard?.sr && flags.unlocked.shreds,
                 crown: true,
-                buyCost: [2.5e9, "shreds"],
+                buyCost: [250e6, "shreds"],
                 effects: [],
                 effectors: {}
             },
@@ -1004,7 +1004,7 @@ const cards = {
                 crown: true,
                 buyCost: () => {
                     if (game.stats.accountsSold > 0) return [16000, "shreds"];
-                    return [5500, "water"];
+                    return [550, "water"];
                 },
                 effects: [],
                 effectors: {}
@@ -1020,7 +1020,7 @@ const cards = {
                     () => 30,
                 ],
                 effectors: {
-                    autobuySpeed: [priority.additive, (x) => x + fx(0)],
+                    autobuySpeed: [priority.additive, operator.add, () => fx(0)],
                 }
             },
             "iris": {
@@ -1028,6 +1028,14 @@ const cards = {
                 condition: () => hasCard("standard", "sr", "c1") && hasCard("standard", "ssr", "n1c"),
                 crown: true,
                 buyCost: [24900, "moon"],
+                effects: [],
+                effectors: {}
+            },
+            "detail": {
+                available: () => !hasCard("standard_legacy", "ex", "pickit"),
+                condition: () => game.cards.standard?.ur,
+                crown: true,
+                buyCost: [100000, "sun"],
                 effects: [],
                 effectors: {}
             },
@@ -1055,7 +1063,7 @@ const cards = {
                     (level, star) => level ** (0.9 + 0.1 * star) * 2 ** star * 50,
                 ],
                 effectors: {
-                    pointsMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    pointsMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n1": {
@@ -1064,7 +1072,7 @@ const cards = {
                     (level, star) => level ** (0.7 + 0.1 * star) * 2 ** star * 40,
                 ],
                 effectors: {
-                    shredMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2": {
@@ -1074,7 +1082,7 @@ const cards = {
                     (level, star) => level ** (0.4 + 0.1 * star) * 2 ** star * 30,
                 ],
                 effectors: {
-                    factionMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    factionMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2a": {
@@ -1085,7 +1093,7 @@ const cards = {
                     (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
                 ],
                 effectors: {
-                    fireMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    fireMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2b": {
@@ -1096,7 +1104,7 @@ const cards = {
                     (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
                 ],
                 effectors: {
-                    waterMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    waterMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2c": {
@@ -1107,7 +1115,7 @@ const cards = {
                     (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
                 ],
                 effectors: {
-                    leafMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    leafMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2d": {
@@ -1118,7 +1126,7 @@ const cards = {
                     (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
                 ],
                 effectors: {
-                    sunMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    sunMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2e": {
@@ -1129,7 +1137,7 @@ const cards = {
                     (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
                 ],
                 effectors: {
-                    moonMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    moonMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n3": {
@@ -1138,7 +1146,7 @@ const cards = {
                     (level, star) => (level * 5 + 5) * [0, 1, 2, 3, 4, 5][star],
                 ],
                 effectors: {
-                    factionChance: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    factionChance: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n4": {
@@ -1148,8 +1156,8 @@ const cards = {
                     (level, star) => (level) * star,
                 ],
                 effectors: {
-                    bulk: [priority.additive, (x) => x + fx(0)],
-                    bulkMult: [priority.multiplicative, (x) => x * (1 + fx(0) / 100)],
+                    bulk: [priority.additive, operator.add, () => fx(0)],
+                    bulkMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
         },

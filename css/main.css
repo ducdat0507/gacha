@@ -1,7 +1,7 @@
 :root {
-    --title-font: "Roboto Condensed", sans-serif;
-    --content-font: "Roboto Condensed", sans-serif;
-    --number-font: "Do Hyeon", "Roboto Condensed", sans-serif;
+    --title-font: "Roboto Condensed", "Inter", sans-serif;
+    --content-font: "Roboto Condensed", "Inter", sans-serif;
+    --number-font: "Do Hyeon", "Roboto Condensed", "Inter", sans-serif;
 
     --background-0: black;
     --background-1: #222e;
@@ -39,18 +39,23 @@
     --button-fire-bg-0: #311;
     --button-fire-bg-1: #522e;
     --button-fire-bg-2: #733d;
+    --button-fire-bg-3: #944e;
     --button-water-bg-0: #124;
     --button-water-bg-1: #236e;
     --button-water-bg-2: #358d;
+    --button-water-bg-3: #47ae;
     --button-leaf-bg-0: #121;
     --button-leaf-bg-1: #232e;
     --button-leaf-bg-2: #353d;
+    --button-leaf-bg-3: #474e;
     --button-sun-bg-0: #221;
     --button-sun-bg-1: #431e;
     --button-sun-bg-2: #652d;
+    --button-sun-bg-3: #863e;
     --button-moon-bg-0: #214;
     --button-moon-bg-1: #316e;
     --button-moon-bg-2: #528d;
+    --button-moon-bg-3: #73ae;
 
     --shadow-0: 0 1px 2px #0005;
     --shadow-1: 0 2px 4px #0007;
@@ -68,7 +73,7 @@
 
     --pack-bg: linear-gradient(190deg, #c55, #bb3, #4c4, #3bb, #77d, #c6c, #c55);
     --pack-color: #000a;
-    --pack-border: linear-gradient(#999, #fff 10%, #fff 90%, #999);
+    --pack-border: linear-gradient(90deg, #777, #fff 20%, #fff 80%, #777);
 
     --rarity-n: linear-gradient(70deg, #aaa7, #777a);
     --rarity-r: linear-gradient(170deg, #aab, #fff);
@@ -106,6 +111,7 @@ body {
     font-size: 16px;
     line-height: 1.2;
     user-select: none;
+    margin: 0;
 
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
@@ -311,11 +317,13 @@ a:active {
     margin-block: 7px;
 }
 #draw-button {
+    --bg: var(--background-3);
+    --bg-hover: var(--background-4);
     margin-bottom: -100px;
     padding: 15px 15px 115px 15px;
 
     color: var(--color-0);
-    background: var(--background-3);
+    background: var(--bg);
     border: 1px solid var(--border-0);
     border-radius: 10px 10px 0 0;
     box-shadow: var(--shadow-2);
@@ -325,8 +333,28 @@ a:active {
     transition: transform 0.3s;
 }
 #draw-button:hover {
-    background: var(--background-4);
+    background: var(--bg-hover);
     transform: translateY(-3px);
+}
+#draw-button.f-fire {
+    --bg: var(--button-fire-bg-2);
+    --bg-hover: var(--button-fire-bg-3);
+}
+#draw-button.f-water {
+    --bg: var(--button-water-bg-2);
+    --bg-hover: var(--button-water-bg-3);
+}
+#draw-button.f-leaf {
+    --bg: var(--button-leaf-bg-2);
+    --bg-hover: var(--button-leaf-bg-3);
+}
+#draw-button.f-sun {
+    --bg: var(--button-sun-bg-2);
+    --bg-hover: var(--button-sun-bg-3);
+}
+#draw-button.f-moon {
+    --bg: var(--button-moon-bg-2);
+    --bg-hover: var(--button-moon-bg-3);
 }
 #draw-button:active {
     transform: translateY(-6px);
@@ -423,15 +451,15 @@ main {
 }
 .tab-buttons > button:hover {
     color: var(--color-0);
-    background: linear-gradient(#0000 60%, var(--background-1));
+    background: linear-gradient(#0000 30%, var(--color-4));
 }
 .tab-buttons > button:active {
     color: var(--color-0);
-    background: linear-gradient(#0000 50%, var(--background-2));
+    background: linear-gradient(#0000 20%, var(--color-3));
 }
 .tab-buttons > button:disabled {
     color: var(--color-0);
-    background: linear-gradient(#0000, var(--border-0) 60%, var(--border-1));
+    background: linear-gradient(#0000, var(--color-4) 60%, var(--border-1));
     font-weight: bold;
 }
 
@@ -456,6 +484,9 @@ main {
 .no-scroll-bar::-webkit-scrollbar {
     appearance: none;
     display: none;
+}
+.scroll-dragging {
+    scroll-snap-type: none !important;
 }
 
 .anim-float-in {

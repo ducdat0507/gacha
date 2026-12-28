@@ -30,6 +30,7 @@ tabs.collection = {
         }));
         hozHolder.className = "tab-buttons";
         registerHorizontalScrollWheel(hozHolder);
+        registerHorizontalScrollDrag(hozHolder);
         holder.append(hozHolder);
 
         let content = this.elms.content = $make("div.subtab-content");
@@ -38,6 +39,7 @@ tabs.collection = {
 
         let filters = this.elms.filters = $make("div.card-filters");
         registerHorizontalScrollWheel(filters);
+        registerHorizontalScrollDrag(filters);
         content.append(filters);
 
         filters.append(this.elms.filterRarity = hozHolder = createChoiceGroup({

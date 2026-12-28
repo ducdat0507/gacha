@@ -60,8 +60,13 @@ function saveGame() {
     }
 }
 
-function saveToCloud(slot = 0, func, forced) {
+function saveToCloud(slot = 0, func = null, forced = false) {
     if (!cloud.save || cloudStatus || (!cloudSaveSafe && !forced)) return;
+    if (!forced) {
+        checkCloudSave()?.then(() => {
+            if (cloudSaveSafe) saveToCloud(slot, func, true);
+        })
+    }
     cloudStatus = "saving";
     cloud.save(slot).then(() => {
         cloudStatus = "";

@@ -50,7 +50,6 @@ function prefersNoTooltips() {
     return window.innerWidth < 800 || window.matchMedia("(hover: none)").matches;
 }
 
-
 function updateTooltipPos(ev) {
     let inset = { top: "auto", left: "auto", bottom: "auto", right: "auto" };
 
@@ -60,6 +59,12 @@ function updateTooltipPos(ev) {
     else inset.bottom = window.innerHeight - ev.clientY + "px";
 
     elms.tooltip.style.inset = inset.top + " " + inset.right + " " + inset.bottom + " " + inset.left;
+}
+
+function updateTooltip() {
+    if (tooltip.element) {
+        tooltip.contentFunc(elms.tooltip);
+    }
 }
 
 let tooltipTemplates = {
@@ -138,10 +143,10 @@ let tooltipTemplates = {
                             }
                             ${data.crown 
                                 ? popupI18n.strings.crown()
-                                : popupI18n.strings.stars(_number(`${format(state.stars)}/${format(5)}`))
+                                : popupI18n.strings.stars(_number(str.format.progress.amount(format(state.stars), format(5))))
                             }
                             ${data.levelCost ? data.maxLevel
-                                ? popupI18n.strings.level(_number(`${format(state.level)}/${format(data.maxLevel)}`))
+                                ? popupI18n.strings.level(_number(str.format.progress.amount(format(state.level), format(data.maxLevel))))
                                 : popupI18n.strings.level(_number(format(state.level)))
                                 : ``
                             }
@@ -168,7 +173,7 @@ let tooltipTemplates = {
                     let name = str.currencies[levelCost[1]].name();
                     tooltip.innerHTML += `<div class="formula"> 
                         <h4>${popupI18n.strings.level_cost()}</h4>
-                        <div><span>${name}</span>${_number(format.currency(levelCost[1], game.res[levelCost[1]]) + " / " + format.currency(levelCost[1], levelCost[0]))}</div>
+                        <div><span>${name}</span>${_number(str.format.progress.amount(format.currency(levelCost[1], game.res[levelCost[1]]), format.currency(levelCost[1], levelCost[0])))}</div>
                     </div><div class="action">
                         ${canLevelUp ? popupI18n.strings.level_prompt() : popupI18n.strings.level_cant_cost(name)}
                     </div>`
@@ -187,7 +192,7 @@ let tooltipTemplates = {
                     let canStarUp = state.amount >= starCost;
                     tooltip.innerHTML += `<div class="formula"> 
                         <h4>${popupI18n.strings.star_cost()}</h4>
-                        <div><span>${popupI18n.strings.star_cost_copies(i18n.name)}</span>${_number(format(state.amount) + " / " + format(starCost))}</div>
+                        <div><span>${popupI18n.strings.star_cost_copies(i18n.name)}</span>${_number(str.format.progress.amount(format(state.amount), format(starCost)))}</div>
                     </div><div class="action">
                         ${canStarUp ? popupI18n.strings.star_prompt() : popupI18n.strings.star_cant_cost()}
                     </div>`
@@ -198,7 +203,7 @@ let tooltipTemplates = {
                 let name = str.currencies[buyCost[1]].name();
                 tooltip.innerHTML += `<div class="formula"> 
                     <h4>Purchase cost:</h4>
-                    <div><span>${name}</span>${_number(format.currency(buyCost[1], game.res[buyCost[1]]) + " / " + format.currency(buyCost[1], buyCost[0]))}</div>
+                    <div><span>${name}</span>${_number(str.format.progress.amount(format.currency(buyCost[1], game.res[buyCost[1]]), format.currency(buyCost[1], buyCost[0])))}</div>
                 </div><div class="action">
                     ${canBuy ? popupI18n.strings.buy_prompt() : "Insufficient " + name + "."}
                 </div>`
@@ -220,6 +225,15 @@ let tooltipTemplates = {
         return (tooltip) => {
             let i18n = str.skills[skill];
             let popupI18n = str.popups.skill
+
+            registerTooltipEvent("skill-update");
+
+            let stack = 1;
+            if (skill == "fire") stack = effects.skillFireStack;
+
+            let amount = game.time.skillStacks[skill];
+            if (game.time.skillCooldowns[skill] <= 0) amount++;
+            
             if (hasCard("standard", "ssr", "s_" + skill)) {
                 tooltip.innerHTML = `
                     <div class="header">
@@ -227,6 +241,7 @@ let tooltipTemplates = {
                         <small>
                             ${game.debug ? `(ID: ${skill})<br>` : ""}
                             ${popupI18n.strings.skill()}
+                            ${stack > 1 ? popupI18n.strings.stack(_number(str.format.progress.amount(amount, stack))) : ""}
                         </small>
                     </div>
                     <div>

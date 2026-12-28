@@ -1,5 +1,3 @@
-const MAX_CARDS = 1e12;
-
 let autobuyTime = 0;
 
 function onFrame() {
@@ -18,11 +16,13 @@ function onFrame() {
     }
 
     elms.currencies.$cards.$title.textContent = str.currencies.cards.left();
-    elms.currencies.$cards.$amount.textContent = format(MAX_CARDS - game.stats.cardsDrawn, 0, 13);
+    elms.currencies.$cards.$amount.textContent = format(effects.maxCards - game.stats.cardsDrawn, 0, 13);
     if (flags.unlocked.points) elms.currencies.$points.$amount.textContent = format(game.res.points, 0, 7);
     if (flags.unlocked.shreds) elms.currencies.$shreds.$amount.textContent = format(game.res.shreds, 0, 7);
     if (flags.unlocked.energy) {
         elms.currencies.$energy.$amount.textContent = format(game.res.energy, 0, 7) + " / " + format(effects.energyCap, 0, 7);
+        if (effects.bulkPower > 100) elms.currencies.$energy.$bar.style.setProperty("--amount", (game.res.energy / effects.energyCap) % 1);
+        else elms.currencies.$energy.$bar.style.setProperty("--amount", game.res.energy % 1);
         elms.currencies.$energy.classList.toggle("f-fire", game.res.energy >= effects.energyCap);
     }
     if (flags.unlocked.faction) {
@@ -97,7 +97,7 @@ function onFrame() {
     if (popups.draw.elms.list) {
         elms.draw.$action.textContent = "";
         elms.draw.$amount.textContent = "";
-    } else if (game.stats.cardsDrawn >= MAX_CARDS) {
+    } else if (game.stats.cardsDrawn >= effects.maxCards) {
         elms.draw.$action.textContent = verbify(str.common.draw_outOfDraws());
         elms.draw.$amount.textContent = "×-";
     } else if (cooldown > 0) {
@@ -257,92 +257,94 @@ function updatePrefs() {
 // ----- Effect logic
 
 let effects = {...baseEffect};
-let cardEffects = {};
+let effectors = {};
 let fx = (x) => x;
 
 function updateEffects(silent = false) {
     for (let eff in baseEffect) effects[eff] = baseEffect[eff];
-
-    let effectors = {};
-    function addEffector(type, priority, target, effector, data) {
+    
+    effectors = {};
+    function addEffector(source, priority, target, operator, effector) {
         if (!effectors[priority]) effectors[priority] = [];
-        effectors[priority].push([type, target, effector, data]);
+        effectors[priority].push([source, target, operator, effector]);
     }
-    cardEffects = {};
-    let getCardEffectFx = (pack, rarity, id) => {
-        return (x) => cardEffects[pack]?.[rarity]?.[id]?.[x] ?? 0;
+    function addAndApplyEffector(source, target, operator, effector) {
+        effects[target] = operatorData[operator].apply(effects[target], effector);
+        if (!effectors[priority.after_processing]) effectors[priority.after_processing] = [];
+        effectors[priority.after_processing].push([source, target, operator, effector]);
     }
 
+    // Card effects
     for (let pack in game.cards) {
-        cardEffects[pack] = {};
         for (let rarity in game.cards[pack]) {
-            cardEffects[pack][rarity] = {};
             for (let id in game.cards[pack][rarity]) {
                 let data = cards[pack][rarity][id];
                 let state = game.cards[pack][rarity][id];
-                let list = cardEffects[pack][rarity][id] = [];
-                fx = getCardEffectFx(pack, rarity, id);
+                let list = [];
+                fx = (x) => list[x];
 
                 for (let effect of data.effects) list.push(effect(state.level, state.stars));
-                for (let eftr in data.effectors) addEffector("card", 
-                    data.effectors[eftr][0], eftr, data.effectors[eftr][1], [pack, rarity, id]
-                );
+                for (let eftr in data.effectors) {
+                    let [priority, operator, func] = data.effectors[eftr];
+                    addEffector(
+                        ["card", pack, rarity, id], 
+                        priority, eftr, operator, func()
+                    );
+                }
             }
         }
     }
 
-    buffEffects = {};
-    let getBuffEffectFx = (type, buff) => {
-        return (x) => buffEffects[type]?.[buff]?.[x] ?? 0;
-    }
+    // Buff effects
     for (let type in game.buffs.active) {
-        buffEffects[type] = {};
         for (let buff in game.buffs.active[type]) {
             let data = buffs[type][buff];
             let state = game.buffs.active[type][buff];
             let list = buffEffects[type][buff] = [];
-            fx = getCardEffectFx(type, buff);
+            fx = (x) => list[x];
 
             for (let effect of data.effects) list.push(effect(state));
-            for (let eftr in data.effectors) addEffector("buff", 
-                data.effectors[eftr][0], eftr, data.effectors[eftr][1], [type, buff]
-            );
+            for (let eftr in data.effectors) {
+                let [priority, operator, func] = data.effectors[eftr];
+                addEffector(
+                    ["buff", type, buff], 
+                    priority, eftr, operator, func()
+                );
+            }
         }
     }
 
     let sortedEffectorPriorities = Object.keys(effectors).sort((a, b) => a - b);
     for (let eId of sortedEffectorPriorities) {
         for (let eftr of effectors[eId]) {
-            if (eftr[0] == "card") fx = getCardEffectFx(...eftr[3]);
-            if (eftr[0] == "buff") fx = getBuffEffectFx(...eftr[3]);
-            effects[eftr[1]] = eftr[2](effects[eftr[1]]);
+            let [source, target, op, effector] = eftr;
+            effects[target] = operatorData[op].apply(effects[target], effector);
         }
     }
 
     // Skill effects
     if (game.drawPref.skills.water) {
-        effects.energyCap *= effects.skillWaterGain;
-        effects.bulkMultBonus *= effects.skillWaterCard;
-        effects.energySpeed *= effects.skillWaterSpeed;
+        addAndApplyEffector(["skill", "water"], "energyCap", operator.multiply, effects.skillWaterGain);
+        addAndApplyEffector(["skill", "water"], "bulkMultBonus", operator.multiply, effects.skillWaterCard);
+        addAndApplyEffector(["skill", "water"], "energySpeed", operator.multiply, effects.skillWaterSpeed);
     }
     if (game.drawPref.skills.leaf) {
-        effects.shredRMult *= effects.skillLeafMult;
-        effects.shredSRMult *= effects.skillLeafMult;
-        effects.shredSSRMult *= effects.skillLeafMult;
-        effects.shredURMult *= effects.skillLeafMult;
-        effects.shredCrownMult *= effects.skillLeafMultCrown;
-        effects.shredMult *= effects.skillLeafMultBase;
+        addAndApplyEffector(["skill", "leaf"], "shredRMult", operator.multiply, effects.skillLeafMult);
+        addAndApplyEffector(["skill", "leaf"], "shredSRMult", operator.multiply, effects.skillLeafMult);
+        addAndApplyEffector(["skill", "leaf"], "shredSSRMult", operator.multiply, effects.skillLeafMult);
+        addAndApplyEffector(["skill", "leaf"], "shredURMult", operator.multiply, effects.skillLeafMult);
+        addAndApplyEffector(["skill", "leaf"], "shredCrownMult", operator.multiply, effects.skillLeafMultCrown);
+        addAndApplyEffector(["skill", "leaf"], "shredMult", operator.multiply, effects.skillLeafMultBase);
     }
     if (game.drawPref.skills.sun) {
-        effects.factionMult *= effects.skillSunBuff;
-        effects.pointsMult /= effects.skillSunDebuff;
-        effects.shredMult /= effects.skillSunDebuff;
+        addAndApplyEffector(["skill", "sun"], "factionMult", operator.multiply, effects.skillSunBuff);
+        addAndApplyEffector(["skill", "sun"], "pointsMult", operator.multiply, 1 / effects.skillSunDebuff);
+        addAndApplyEffector(["skill", "sun"], "shredMult", operator.multiply, 1 / effects.skillSunDebuff);
     }
     if (game.drawPref.skills.moon) {
-        effects.pointsMult *= effects.skillMoonBuff;
-        effects.factionMult /= effects.skillMoonDebuff;
+        addAndApplyEffector(["skill", "moon"], "pointsMult", operator.multiply, effects.skillMoonBuff);
+        addAndApplyEffector(["skill", "moon"], "factionMult", operator.multiply, 1 / effects.skillMoonDebuff);
     }
-
 
     if (!silent) emit("effect-update");
     doUIFrame();
@@ -615,12 +617,17 @@ function getDrawCooldown() {
     return game.time.drawCooldown * effects.cooldownTime;
 }
 
+function getConditionalBulkMult() {
+    let mult = 1;
+    if (game.drawPref.skills.water && game.res.energy >= effects.energyCap) mult *= effects.skillWaterCard2;
+    if (game.drawPref.faction) mult *= effects[game.drawPref.faction + "DrawMult"];
+    return mult;
+}
+
 function getDrawAmount() {
     let count = Math.floor(effects.bulk) + getUsedEnergy();
-    count = Math.floor(count * effects.bulkMult * effects.bulkMultBonus);
-    if (game.drawPref.skills.water && game.res.energy >= effects.energyCap) count = Math.floor(count * effects.skillWaterCard2);
-    if (game.drawPref.faction) count = Math.floor(count * effects[game.drawPref.faction + "DrawMult"]);
-    count = Math.min(count, MAX_CARDS - game.stats.cardsDrawn);
+    count = Math.floor(count * effects.bulkMult * effects.bulkMultBonus * getConditionalBulkMult());
+    count = Math.min(count, effects.maxCards - game.stats.cardsDrawn);
     if (!flags.unlocked.zip) count = Math.min(count, 100);
     return count;
 }
@@ -702,10 +709,11 @@ function buyCard(pack, rarity, id) {
 }
 
 function getTotalStars(pack) {
-    let count = { stars: 0, crowns: 0 };
+    let count = { stars: 0, crowns: 0, levels: 0 };
     for (let rarity in game.cards[pack]) {
         for (let id in game.cards[pack][rarity]) {
             let data = cards[pack][rarity][id];
+            count.levels += data.level || 0;
             if (data.crown) count.crowns++;
             else count.stars += game.cards[pack][rarity][id].stars;
         }
@@ -730,7 +738,7 @@ function activateSkill(skill) {
         delete game.drawPref.skills.leaf;
         doSkillReaction();
     }
-
+    emit("skill-update");
     updateEffects();
     saveGame();
 }
@@ -746,9 +754,9 @@ function doSkillReaction() {
 
 function getSellValue() 
 {
-    if (game.stats.cardsDrawn < MAX_CARDS) return null;
+    if (game.stats.cardsDrawn < 1e12) return null;
     if (game.stats.accountsSold == 0) return { money: 10.00, exp: 300 }
-    let totalStars =  getTotalStars("standard");
+    let totalStars = getTotalStars("standard");
     return { 
         money: game.stats.cardsDrawn / 1e11,
         exp: totalStars.stars + totalStars.crowns * 10

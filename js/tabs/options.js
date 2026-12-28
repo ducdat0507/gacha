@@ -20,6 +20,7 @@ tabs.options = {
         });
         tabButtons.className = "tab-buttons";
         registerHorizontalScrollWheel(tabButtons);
+        registerHorizontalScrollDrag(tabButtons);
         holder.append(tabButtons);
 
         let content = this.elms.content = $make("div.subtab-content");
@@ -95,6 +96,20 @@ tabs.options = {
                 saveGame();
                 doUIFrame();
             }));
+
+            if (flags.unlocked.infobook) {
+                makeEntry(i18n.items.chanceNotation(), choiceGroup = createChoiceGroup((
+                    Object.fromEntries([
+                        "default", "percentage", "odds"
+                    ].map(x => [
+                        x, i18n.values.chanceNotation[x]()
+                    ]))
+                ), game.option.chanceNotation, (choice) => {
+                    game.option.chanceNotation = choice;
+                    saveGame();
+                    doUIFrame();
+                }));
+            }
 
 
 
@@ -286,20 +301,35 @@ tabs.options = {
                         }
                     }
                     holder.append(btn);
-                    btn = $make("button", i18n.values.items.checkSaves());
+                    btn = $make("button", i18n.values.items.saveList());
                     btn.onclick = () => {
-                        let i18n = str.popups.save;
-                        if (game.time.now - lastCloudCheckTime < 30000) {
-                            callPopup("prompt", str.popups.common.title_error(), i18n.error_cloudCheckCooldown());
-                        } else {
-                            checkCloudSave(true);
-                        }
+                        callPopup("savelist");
                     }
                     holder.append(btn);
         
                     return list;
                 })());
                 entry.$title.append($make("span.save-timer-br"), this.elms.cloudSaveTimer = $make("small"));
+            } else if ((document.referrer && window.top != window) || window.location.hostname != "duducat.moe" || window.location.hostname != "ducdat0507.github.io") {
+                let holder = $make("div.choice-group");
+
+                btn = $make("button", i18n.strings.cloud_location_galaxy());
+                btn.onclick = () => {
+                    window.open("https://galaxy.click/play/506", "_blank");
+                }
+                holder.append(btn);
+                
+                makeEntry(i18n.items.cloudSave(), $make("i", i18n.strings.cloud_unavailable()));
+                container.append(
+                    $make("div.opt-entry.before",
+                        $make("label", ""),
+                        $make("small", i18n.strings.cloud_unavailable_desc())
+                    ),
+                    $make("div.opt-entry.before",
+                        $make("label", ""),
+                        $make("span", holder),
+                    ),
+                );
             }
 
 
@@ -324,9 +354,9 @@ tabs.options = {
                 return list;
             })());
 
-            elms.content.append(container = $make("div.opt-container"));
 
             if (!cloud.type) {
+                elms.content.append(container = $make("div.opt-container"));
                 entry = makeEntry(i18n.items.otherOther(), ...(() => {
                     let list = [];
                     let btn;
@@ -358,7 +388,7 @@ tabs.options = {
                         popup.$actions.prepend(button, $make("span.flex-fill"));
                         let confirm = (event) => {
                             event.preventDefault();
-                            event.returnValue = '';
+                            event.returnValue = true;
                         }
 
                         window.addEventListener('beforeunload', confirm);

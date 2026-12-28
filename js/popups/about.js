@@ -16,6 +16,7 @@ popups.about = {
                 </p>
                 <p>
                     ${i18n.strings.openSource()}<br>
+                    <small class="unimportant">${i18n.strings.openSource_foot()}</small><br>
                     {LICENSE|${i18n.strings.viewLicense()}}
                     | {https://github.com/ducdat0507/gacha/|${i18n.strings.viewSource()}}
                 </p>

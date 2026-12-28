@@ -161,13 +161,13 @@
         vertical-align: -4px;
     }
     .tab-buttons > button:hover {
-        background: linear-gradient(0deg, #0000 60%, var(--background-1));
+        background: linear-gradient(0deg, #0000 30%, var(--color-4));
     }
     .tab-buttons > button:active {
-        background: linear-gradient(0deg, #0000 50%, var(--background-2));
+        background: linear-gradient(0deg, #0000 20%, var(--color-3));
     }
     .tab-buttons > button:disabled {
-        background: linear-gradient(0deg, #0000, var(--border-0) 60%, var(--border-1));
+        background: linear-gradient(0deg, #0000, var(--color-4) 60%, var(--border-1));
         font-weight: bold;
     }
     
@@ -241,7 +241,8 @@
         background-color: var(--background-1);
         border-bottom: 1px solid var(--border-0);
     }
-    .tab-buttons:not([style*="none"]) + .subtab-content[tab-name]::before {
+    .tab-buttons:not([style*="none"]) + .subtab-content[tab-name]::before,
+    .infobook-cards[tab-name]::before {
         content: attr(tab-name);
         font-size: 1.25em;
         display: block;
@@ -250,6 +251,12 @@
         font-weight: bold;
         text-align: right;
         font-style: italic;
+    }
+
+    .infobook-cards[tab-name]::before {
+        position: fixed;
+        right: 10px;
+        top: calc(80px + 2.75em);
     }
 
     .popup:not(.clear) > div {
@@ -280,6 +287,13 @@
     }
     .tab-buttons:not([style*="none"]) + .subtab-content {
         padding-top: calc(1.8em + 95px);
+    }
+
+    .infobook-card {
+        top: calc(1.8em + 20px);
+    }
+    .infobook-holder .page-button:is(.left, .right) {
+        top: calc(1.8em + 85px);
     }
 
     .popup-upg-main-action {

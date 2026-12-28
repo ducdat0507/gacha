@@ -81,10 +81,10 @@ popups.card = {
                         }
                         ${data.crown 
                             ? popupI18n.strings.crown()
-                            : popupI18n.strings.stars(_number(`${format(state.stars)}/${format(5)}`))
+                            : popupI18n.strings.stars(_number(str.format.progress.amount(format(state.stars), format(5))))
                         }
                         ${data.levelCost ? data.maxLevel
-                            ? popupI18n.strings.level(_number(`${format(state.level)}/${format(data.maxLevel)}`))
+                            ? popupI18n.strings.level(_number(str.format.progress.amount(format(state.level), format(data.maxLevel))))
                             : popupI18n.strings.level(_number(format(state.level)))
                             : ``
                         }
@@ -127,7 +127,7 @@ popups.card = {
                 localElms.actions.insertAdjacentHTML("beforeend", `
                     <div class="formula" style="padding-inline: 10px">
                         <h4>${popupI18n.strings.level_cost()}</h4>
-                        <div><span>${name}</span>${_number(format.currency(levelCost[1], game.res[levelCost[1]]) + " / " + format.currency(levelCost[1], levelCost[0]))}</div>
+                        <div><span>${name}</span>${_number(str.format.progress.amount(format.currency(levelCost[1], game.res[levelCost[1]]), format.currency(levelCost[1], levelCost[0])))}</div>
                     </div>
                     <div class="actions popup-upg-actions"></div>
                 `);
@@ -167,7 +167,7 @@ popups.card = {
                 localElms.actions.insertAdjacentHTML("beforeend", `
                     <div class="formula" style="padding-inline: 10px">
                         <h4>${popupI18n.strings.star_cost()}</h4>
-                        <div><span>${popupI18n.strings.star_cost_copies(i18n.name)}</span>${_number(format(state.amount) + " / " + format(starCost))}</div>
+                        <div><span>${popupI18n.strings.star_cost_copies(i18n.name)}</span>${_number(str.format.progress.amount(format(state.amount), format(starCost)))}</div>
                     </div>
                     <div class="actions popup-upg-actions"></div>
                 `);
@@ -189,7 +189,7 @@ popups.card = {
             localElms.actions.insertAdjacentHTML("beforeend", `
                 <div class="formula" style="padding-inline: 10px">
                     <h4>${popupI18n.strings.buy_cost()}</h4>
-                    <div><span>${name}</span>${_number(format.currency(buyCost[1], game.res[buyCost[1]]) + " / " + format.currency(buyCost[1], buyCost[0]))}</div>
+                    <div><span>${name}</span>${_number(str.format.progress.amount(format.currency(buyCost[1], game.res[buyCost[1]]), format.currency(buyCost[1], buyCost[0])))}</div>
                 </div>
                 <div class="actions popup-upg-actions"></div>
             `);

@@ -142,8 +142,15 @@ format.effect = (str, oldValues, newValues = null) => {
 }
 
 format.chance = (chance) => {
-    if (chance < 1e-3) return str.format.chance.fraction(_number(1), _number(format(1 / chance)));
-    else return _number(str.format.chance.percent(format(chance * 100, 2)));
+    let notation = game.option.chanceNotation;
+    if (notation == "default") notation = chance < 1e-3 ? "odds" : "percentage";
+
+    if (notation == "odds") {
+        return str.format.chance.fraction(_number(1), _number(format(1 / chance)));
+    } else {
+        let precision = Math.max(2, Math.ceil(-Math.log10(chance)))
+        return _number(str.format.chance.percent(format(chance * 100, precision)));
+    } 
 }
 
 format.currency = (cur, num, length = 4) => {

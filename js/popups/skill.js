@@ -8,6 +8,12 @@ popups.skill = {
         let popupI18n = str.popups.skill;
         let popup = makePopup();
 
+        let stack = 1;
+        if (skill == "fire") stack = effects.skillFireStack;
+
+        let amount = game.time.skillStacks[skill];
+        if (game.time.skillCooldowns[skill] <= 0) amount++;
+
         let info = this.elms.info = $make("div.info");
         info.innerHTML = `
             <div class="header">
@@ -15,6 +21,7 @@ popups.skill = {
                 <small>
                     ${game.debug ? `(ID: ${skill})<br>` : ""}
                     ${popupI18n.strings.skill()}
+                    ${stack > 1 ? popupI18n.strings.stack(_number(str.format.progress.amount(amount, stack))) : ""}
                 </small>
             </div>
             <div>

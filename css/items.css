@@ -28,6 +28,9 @@
     border-radius: 5px;
     box-shadow: var(--shadow-1);
 }
+.currency > span {
+    position: relative;
+}
 .currency > span:last-child {
     font-family: var(--number-font);
     position: absolute;
@@ -47,6 +50,16 @@
 }
 .currency.f-moon {
     background: var(--faction-moon-bg);
+}
+.currency .capacity-bar {
+    display: block;
+    background: var(--background-3);
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--amount, 0) * 100%);
+}
+.currency.f-fire .capacity-bar {
+    background: var(--button-fire-bg-3);
 }
 
 .currency::before {
@@ -451,14 +464,14 @@
     position: relative;
 }
 .subtab-holder .tab-buttons {
-    padding-inline: 10px;
+    padding-inline: 20px;
     position: sticky;
-    margin: -5px -10px 0 -10px;
+    margin: -5px -20px 0 -20px;
 }
 .subtab-content {
     flex: 1;
-    margin: -10px -10px -20px -10px;
-    padding: 10px;
+    margin: -20px;
+    padding: 20px;
     overflow-y: auto;
 }
 .tab-buttons:not([style*="none"]) + .subtab-content {
@@ -551,20 +564,28 @@
 }
 .stat-entry > .value {
     flex: 1;
+    margin-left: 1em;
     text-align: end;
 }
 .stat-entry > button {
+    padding: 2px 3px;
+    margin-block: -3px;
+}
+.stat-entry > button.unlock-button {
     padding: 2px 5px;
     margin-block: -3px;
 }
-.stat-entry > button:disabled {
+.stat-entry > button + button {
+    margin-left: 6px;
+}
+.stat-entry > button.unlock-button:disabled {
     --fill: calc(var(--progress) * 100%);
     background: linear-gradient(var(--bg-1), var(--bg-1)), linear-gradient(var(--bg-0), var(--bg-0));
     background-position: bottom;
     background-repeat: no-repeat, repeat;
     background-size: 100% var(--fill), 100% 100%;
 }
-.stat-entry > button:not(:disabled) {
+.stat-entry > button.unlock-button:not(:disabled) {
     --bg-0: var(--button-value-bg-0);
     --bg-1: var(--button-value-bg-1);
     --bg-2: var(--button-value-bg-2);
@@ -576,7 +597,7 @@
 .badge-list {
     display: grid;
     padding-block: 5px 1px;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 4px;
     align-content: start;
 }
@@ -843,6 +864,10 @@
     border-radius: 5px;
     box-shadow: var(--shadow-2);
 }
+.note-container > .hint {
+    font-style: italic;
+    color: var(--color-1);
+}
 .card-filters {
     background: var(--background-1);
     border: 1px solid var(--border-0);
@@ -969,6 +994,71 @@ input[type="checkbox"]:checked::after {
 }
 .save-summary {
     padding-inline: 10px;
+}
+
+.save-slot:first-child {
+    margin-top: 10px;
+}
+.save-slot > .slot-info {
+    position: relative;
+    border: 1px solid var(--border-0);
+    min-width: 400px;
+    height: 105px;
+    background: var(--background-2);
+    border-radius: 5px 5px 0 0;
+    padding: 7px;
+}
+.save-slot > .slot-info.empty {
+    background: var(--background-0);
+}
+.save-slot > .slot-info.empty > div {
+    font-weight: normal;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.save-slot > .slot-info > h3 {
+    line-height: 1;
+}
+.save-slot > .slot-info > span {
+    font-size: 0.8em;
+    line-height: 1.1;
+}
+.save-slot > .slot-info > hr {
+    margin-block: 5px 2px;
+}
+.save-slot > .slot-info > .formula {
+    margin-top: 0 !important;
+    font-size: 0.8em;
+}
+.save-slot > .slot-actions {
+    display: flex;
+}
+.save-slot > .slot-actions > * {
+    flex: 100%;
+    width: 100%;
+    border-radius: 0;
+}
+.save-slot > .slot-actions > :first-child {
+    border-bottom-left-radius: 5px;
+}
+.save-slot > .slot-actions > :last-child {
+    border-bottom-right-radius: 5px;
+}
+
+
+.detail-items {
+    margin-top: 5px;
+}
+.detail-items .stat-entry > .value {
+    width: 6em;
+    flex: 6em 1 0;
+}
+.detail-items .stat-entry > .value + .value {
+    flex: 6em 0 0;
+    color: var(--color-2);
 }
 
 .about-scroll {

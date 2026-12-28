@@ -117,6 +117,9 @@ popups.save = {
         } if (type == "cloudavail") {
             title = i18n.import_confirm_cloudavail_title();
             desc = i18n.import_confirm_cloudavail_desc();
+        } if (type == "cloudload") {
+            title = i18n.import_confirm_cloudload_title();
+            desc = i18n.import_confirm_cloudload_desc();
         }
 
         let popup = callPopup("prompt", title, desc, {
@@ -153,13 +156,6 @@ popups.save = {
 
         let saveSummary = $make("div.formula.save-summary");
         popup.$content.insertAdjacentElement("afterend", saveSummary);
-        function makeSummaryEntry(title, content) {
-            let entry = $make("div", $make("span", title), $make("span.number", content));
-            saveSummary.append(entry);
-        }
-
-        makeSummaryEntry(str.stats.general.items.timePlayed.name(), format.time(importData.stats.timePlayed));
-        if (importData.stats.accountsSold) makeSummaryEntry(str.stats.legacy.items.accountsSold.name(), format(importData.stats.accountsSold, 0, 13));
-        makeSummaryEntry(verbify(str.stats.cards.items.cardsDrawn.name()), format(importData.stats.cardsDrawn, 0, 13));
+        createSaveSummary(importData, saveSummary);
     }
 }

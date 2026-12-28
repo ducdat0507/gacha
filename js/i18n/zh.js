@@ -560,7 +560,7 @@ i18nStrings.zh = {
             ],
             strings: {
                 game: "游戏由{0}制作",
-                openSource: "这个游戏使用 <b>MIT License</b> 开源",
+                openSource: "这个游戏使用 <b>GNU General Public License</b> 开源",
                 viewLicense: "打开许可证",
                 viewSource: "打开源代码",
                 libs: "使用的库：",

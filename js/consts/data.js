@@ -59,6 +59,7 @@ function getNewGame() {
             language: "en",
             updateRate: 20,
             notation: "default",
+            chanceNotation: "default",
             cardImages: 1,
             cardSize: 100,
             verb: "draw",

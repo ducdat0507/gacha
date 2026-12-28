@@ -26,12 +26,14 @@ tabs.infobook = {
         });
         tabButtons.className = "tab-buttons";
         registerHorizontalScrollWheel(tabButtons);
+        registerHorizontalScrollDrag(tabButtons);
         holder.append(tabButtons);
 
         let indicator = this.elms.indicator = $make("div.page-indicators");
         holder.append(indicator);
 
         let cards = this.elms.cards = $make("div.infobook-cards.no-scroll-bar");
+        registerHorizontalScrollDrag(cards);
         holder.append(cards);
 
         let btnLeft = this.elms.btnLeft = $make("button.page-button.left", $icon("tabler:chevron-left"));
@@ -64,7 +66,7 @@ tabs.infobook = {
             viewStyle ||= getComputedStyle(localElms.cards);
             viewWidth -= parseFloat(viewStyle.getPropertyValue("--inline-padding")) * 2;
             let gap = parseFloat(viewStyle.gap);
-            let cols = state.cols = Math.max(1, Math.floor((viewWidth + gap) / 300));
+            let cols = state.cols = Math.max(1, Math.floor((viewWidth + gap) / 360));
             let width = state.colWidth = (viewWidth - gap * (cols - 1)) / cols;
             console.log(gap, cols, width);
             localElms.cards.style.setProperty("--item-width", width + "px");
@@ -113,6 +115,9 @@ tabs.infobook = {
     updateSubtab() {
         this.clearItems();
         this.elms.cards.innerText = "";
+
+        this.elms.cards.setAttribute("tab-name", str.tabs.infobook.subtabs[this.subtab]())
+
         if (this.subtab == "stats") {
             for (let group in statEntries) {
                 let card = this.makeCard(group, statEntries[group]);
@@ -122,25 +127,34 @@ tabs.infobook = {
                 }
             }
         } else if (this.subtab == "gallery") {
-            let badgeContent;
+            let badgeContent, badgeProgress;
             this.elms.cards.append($make("div.infobook-card",
                 $make("h3.header", str.tabs.infobook.strings.badges()),
                 $make("div.content", 
+                    $make("div.stat-entry",
+                        $make("span", str.tabs.infobook.strings.badges_obtained()),
+                        badgeProgress = $make("span.value.number")
+                    ),
                     badgeContent = $make("div.badge-list")
                 )
             ));
             badgeContent.$list = {};
 
-            let showContent;
+            let showContent, showProgress;
             this.elms.cards.append($make("div.infobook-card",
                 $make("h3.header", str.tabs.infobook.strings.story()),
                 $make("div.content", 
+                    $make("div.stat-entry",
+                        $make("span", str.tabs.infobook.strings.story_seen()),
+                        showProgress = $make("span.value.number")
+                    ),
                     showContent = $make("div.show-list")
                 )
             ));
             showContent.$list = {};
 
             let update = () => {
+                badgeProgress.textContent = str.format.progress.amount(format(Object.keys(game.badges).length), format(Object.keys(badges).length));
                 for (let badge in badges) {
                     let data = badges[badge];
                     let div;
@@ -171,6 +185,7 @@ tabs.infobook = {
                     div.classList.toggle("locked", !obtained);
                 }
 
+                showProgress.textContent = str.format.progress.amount(format(Object.keys(game.flags.showSeen).length), format(Object.keys(slideshows).length));
                 for (let show in slideshows) {
                     let data = slideshows[show];
                     let i18n = str.slideshows[show];
@@ -235,30 +250,45 @@ tabs.infobook = {
                 elm.style.display = item.condition() ? "" : "none";
             }
         } else {
-            let content, lock, lockReq;
+            let content, lock, lockReq, detail;
             elm = $make("div.stat-entry",
                 $makeHTML("span", verbify(str.stats[group].items[id].name())),
                 content = $make("span.value"),
-                lock = $make("button", 
+                lock = $make("button.unlock-button", 
                     $icon("tabler:lock"), " ",
                     lockReq = $make("span")
-                )
+                ),
             );
     
             lock.onclick = () => buyStatEntry(group, id);
+            if (item.effect) {
+                elm.append(detail = $make("button", 
+                    $icon("tabler:chevron-down")
+                ))
+                detail.onclick = () => {
+                    callPopup("detail", item.effect, group, id);
+                }
+            }
     
             update = () => {
                 if (item.condition) {
                     if ((elm.style.display = item.condition() ? "" : "none") == "none") return;
                 }
-                if (game.flags.statUnlocks[group]?.[id]) {
+                let unlocked = game.flags.statUnlocks[group]?.[id];
+                if (unlocked) {
                     lock.style.display = "none";
-                    content.innerHTML = item.display();
+                    let arg = 0;
+                    if (item.effect) arg = effects[item.effect];
+                    content.innerHTML = item.display(arg);
                 } else {
                     lock.style.display = "";
                     lockReq.innerHTML = str.format.joiner.currency(_number(format(item.cost[0])), str.currencies[item.cost[1]].name());
                     lock.style.setProperty("--progress", game.res[item.cost[1]] / item.cost[0])
                     lock.disabled = game.res[item.cost[1]] < item.cost[0];
+                }
+
+                if (detail) {
+                    detail.style.display = unlocked && hasCard("standard", "ex", "detail") ? "" : "none";
                 }
             }
         }
