@@ -1058,7 +1058,7 @@ const cards = {
     standard_legacy: {
         n: {
             "n0": {
-                levelCost: [50, 1.15, "exp"],
+                levelCost: [50, 1.1, "exp"],
                 effects: [
                     (level, star) => level ** (0.9 + 0.1 * star) * 2 ** star * 50,
                 ],
@@ -1067,81 +1067,81 @@ const cards = {
                 }
             },
             "n1": {
-                levelCost: [50, 1.2, "exp"],
+                levelCost: [50, 1.12, "exp"],
                 effects: [
-                    (level, star) => level ** (0.7 + 0.1 * star) * 2 ** star * 40,
+                    (level, star) => level ** (0.7 + 0.1 * star) * 2 ** star * 30,
                 ],
                 effectors: {
                     shredMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2": {
-                levelCost: [50, 1.25, "exp"],
+                levelCost: [50, 1.14, "exp"],
                 pMult: 0.25,
                 effects: [
-                    (level, star) => level ** (0.4 + 0.1 * star) * 2 ** star * 30,
+                    (level, star) => level ** (0.4 + 0.1 * star) * 2 ** star * 20,
                 ],
                 effectors: {
                     factionMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2a": {
-                levelCost: [75, 1.5, "exp"],
+                levelCost: [75, 1.16, "exp"],
                 condition: () => hasCard("standard_legacy", "n", "n2"),
                 pMult: 0.25,
                 effects: [
-                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
+                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 10, 20, 35, 50, 80][star],
                 ],
                 effectors: {
                     fireMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2b": {
-                levelCost: [75, 1.5, "exp"],
+                levelCost: [75, 1.16, "exp"],
                 condition: () => hasCard("standard_legacy", "n", "n2"),
                 pMult: 0.25,
                 effects: [
-                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
+                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 10, 20, 35, 50, 80][star],
                 ],
                 effectors: {
                     waterMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2c": {
-                levelCost: [75, 1.5, "exp"],
+                levelCost: [75, 1.16, "exp"],
                 condition: () => hasCard("standard_legacy", "n", "n2"),
                 pMult: 0.25,
                 effects: [
-                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
+                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 10, 20, 35, 50, 80][star],
                 ],
                 effectors: {
                     leafMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2d": {
-                levelCost: [75, 1.5, "exp"],
+                levelCost: [75, 1.16, "exp"],
                 condition: () => hasCard("standard_legacy", "n", "n2"),
                 pMult: 0.25,
                 effects: [
-                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
+                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 10, 20, 35, 50, 80][star],
                 ],
                 effectors: {
                     sunMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n2e": {
-                levelCost: [75, 1.5, "exp"],
+                levelCost: [75, 1.16, "exp"],
                 condition: () => hasCard("standard_legacy", "n", "n2"),
                 pMult: 0.25,
                 effects: [
-                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 20, 40, 70, 100, 160][star],
+                    (level, star) => level ** (0.4 + 0.1 * star) * [0, 10, 20, 35, 50, 80][star],
                 ],
                 effectors: {
                     moonMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
                 }
             },
             "n3": {
-                levelCost: [50, 1.4, "exp"],
+                levelCost: [50, 1.2, "exp"],
                 effects: [
                     (level, star) => (level * 5 + 5) * [0, 1, 2, 3, 4, 5][star],
                 ],
@@ -1150,7 +1150,7 @@ const cards = {
                 }
             },
             "n4": {
-                levelCost: [50, 1.75, "exp"],
+                levelCost: [50, 1.25, "exp"],
                 effects: [
                     (level, star) => (level) * 2 ** star,
                     (level, star) => (level) * star,
@@ -1158,6 +1158,19 @@ const cards = {
                 effectors: {
                     bulk: [priority.additive, operator.add, () => fx(0)],
                     bulkMult: [priority.multiplicative, operator.multiply, () => 1 + 0.01 * fx(0)],
+                }
+            },
+        },
+        r: {
+            "n0": {
+                levelCost: [1.99, 5, "money"],
+                effects: [
+                    (level, star) => level * star * 100,
+                    (level, star) => level * star,
+                ],
+                effectors: {
+                    exp: [priority.additive, operator.add, () => fx(0)],
+                    expLevel: [priority.additive, operator.add, () => fx(1)],
                 }
             },
         },
@@ -1205,5 +1218,6 @@ const cardStarCost = {
     },
     standard_legacy: {
         n: (x, n = 0) => Math.floor((5 + 5 * x) * (x + n) ** (x + 1)),
+        r: (x, n = 0) => Math.floor((5 + 5 * x) * (x + n) ** (x + 0.5)),
     }
 }

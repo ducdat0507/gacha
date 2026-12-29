@@ -6,7 +6,6 @@ popups.confirm.sellAccount = {
 
         popup.$body.append($make("h3.header", i18n.title()));
         popup.$body.append($makeHTML("p", i18n.desc1()));
-        popup.$body.append($makeHTML("p", i18n.desc2()));
 
         let gain = getSellValue();
 

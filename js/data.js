@@ -50,6 +50,7 @@ function saveGame() {
     if (popups.draw.elms.list && popups.draw.state.phase != "done") return;
     if (popups.drawLegacy.elms.list && !popups.sell.state.canSave) return;
     if (popups.sell.elms.popup && !popups.sell.state.canSave) return;
+    if (game.noSave) return;
     try {
         localStorage.setItem(SAVE_KEY, LZString.compress(JSON.stringify(game)));
         lastSaveTime = Date.now();
@@ -59,6 +60,13 @@ function saveGame() {
         return false;
     }
 }
+
+function debugNoSave() {
+    game.noSave = true;
+    localStorage.setItem(SAVE_KEY, LZString.compress(JSON.stringify(game)));
+    console.log("Game will no longer save");
+}
+
 
 function saveToCloud(slot = 0, func = null, forced = false) {
     if (!cloud.save || cloudStatus || (!cloudSaveSafe && !forced)) return;

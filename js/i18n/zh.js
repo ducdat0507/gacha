@@ -1269,29 +1269,16 @@ i18nStrings.zh = {
     },
 
     packs: {
-        standard: {
+        standard_legacy: {
             legacy: {
                 name: "传承扩展包",
                 desc: 
                     "用全新的<strong><i>可转移卡牌</i></strong>解锁全新玩法！<br>" +
-                    "包含不是一张，不是两张，而是<strong><i>整整四张</i></strong>专属<rarity rarity='ex'></rarity>卡牌！",
+                    "包含不是一张，不是两张，而是<strong><i>整整五张</i></strong>专属<rarity rarity='ex'></rarity>卡牌！",
                 perks: [
-                    "四张全新<rarity rarity='ex'></rarity>卡牌"
+                    "五张全新<rarity rarity='ex'></rarity>卡牌"
                 ]
             },
-            starter: {
-                name: "新手大礼包",
-                desc: 
-                    "开局就送：<rarity rarity='ex'></rarity> <b>真·挂机</b>， <rarity rarity='ex'></rarity> <b>粉碎机</b>, 和 <rarity rarity='ex'></rarity> <b>挑卡助手尊享版</b> ！<br>" +
-                    "还狂送整整{0}点数和整整{1}碎片！",
-                perks: [
-                    "<rarity rarity='ex'></rarity> 真·挂机",
-                    "<rarity rarity='ex'></rarity> 粉碎机",
-                    "<rarity rarity='ex'></rarity> 挑卡助手尊享版",
-                    "{0} 点数",
-                    "{1} 碎片",
-                ]
-            }
         },
     },
 

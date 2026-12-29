@@ -300,7 +300,7 @@ function updateEffects(silent = false) {
         for (let buff in game.buffs.active[type]) {
             let data = buffs[type][buff];
             let state = game.buffs.active[type][buff];
-            let list = buffEffects[type][buff] = [];
+            let list = [];
             fx = (x) => list[x];
 
             for (let effect of data.effects) list.push(effect(state));
@@ -426,8 +426,15 @@ function makeLegacyLootTable() {
     let lootDef = [];
     let cardDef = [];
     lootDef.push(cardDef);
+
     let rarityList = ["n"];
     let rarityChance = { n: 1 }
+
+    if (game.stats.accountsSold > 1) {
+        rarityList.push("r");
+        rarityChance.r = 0.2;
+    }
+
     let chanceSum = 0;
     for (let rarity of rarityList) {
         let cardRarityDef = [];
@@ -662,6 +669,7 @@ function levelUpCard(pack, rarity, id, amount = 1, shouldEmit = true, shouldSave
     let cost = getCardLevelCost(pack, rarity, id, amount);
     if (game.res[cost[1]] < cost[0]) return;
     game.res[cost[1]] -= cost[0];
+    if (pack == "standard") game.res.exp += effects.expLevel * amount;
     let state = game.cards[pack]?.[rarity]?.[id];
     state.level += amount;
     if (shouldEmit) {
@@ -755,12 +763,7 @@ function doSkillReaction() {
 function getSellValue() 
 {
     if (game.stats.cardsDrawn < 1e12) return null;
-    if (game.stats.accountsSold == 0) return { money: 10.00, exp: 300 }
-    let totalStars = getTotalStars("standard");
-    return { 
-        money: game.stats.cardsDrawn / 1e11,
-        exp: totalStars.stars + totalStars.crowns * 10
-    }
+    return { money: effects.money, exp: effects.exp }
 }
 
 function sellAccount(forced = false) {
@@ -774,7 +777,10 @@ function sellAccount(forced = false) {
         game.res.exp += sellValue.exp;
         game.stats.accountsSold++;
 
+        if (game.drawPref.faction) elms.draw.classList.remove("f-" + game.drawPref.faction);
+
         delete game.cards.standard;
+        delete game.flags.boughtPacks.standard;
         for (let i of ["points", "shreds", "energy", "fire", "water", "leaf", "sun", "moon"]) game.res[i] = 0;
         game.stats.cardsDrawn = 0;
         game.drawPref.faction = "";

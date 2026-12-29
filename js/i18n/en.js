@@ -216,9 +216,9 @@ let i18nDefault = i18nStrings.en = {
 
                 ad_title: "“Ad” Booster",
                 ad_effects: {
-                    points_draw: "“Watch” an “ad” and gain {x0:1} more points for the next {1} {draws}!",
-                    shreds_draw: "“Watch” an “ad” and gain {x0:1} more shreds for the next {1} {draws}!",
-                    faction_draw: "“Watch” an “ad” and gain {x0:1} more faction power for the next {1} {draws}!",
+                    points_draw: "“Watch” an “ad” and gain {x0:1} more points for the next {1} cards {drawn}!",
+                    shreds_draw: "“Watch” an “ad” and gain {x0:1} more shreds for the next {1} cards {drawn}!",
+                    faction_draw: "“Watch” an “ad” and gain {x0:1} more faction power for the next {1} cards {drawn}!",
                     energy_time: "“Watch” an “ad” and gain passive Bulk Energy {x0:1} faster for {1s}!",
                 },
                 ad_cooldown: "New “ads” will become available in {0}",
@@ -1204,7 +1204,7 @@ let i18nDefault = i18nStrings.en = {
                 autobuy: {
                     name: "Auto-Buyer",
                     desc: "While pick-it Premium is active, automatically upgrade the first upgradeable card in the collection {0} times per second.",
-                    quote: "Talk about irresponsible spending"
+                    quote: "Talk about responsible spending"
                 },
                 iris: {
                     name: "irisVision",
@@ -1232,42 +1232,42 @@ let i18nDefault = i18nStrings.en = {
             n: {
                 n0: {
                     name: "Fancier Dots",
-                    desc: "{+0%} point gains.",
+                    desc: "{+0%} point multiplier.",
                     quote: "Now your dots can wear hats! Dots that wear hats are worth more than regular dots"
                 },
                 n1: {
                     name: "Military-Grade Shredders",
-                    desc: "{+0%} shred gains.",
+                    desc: "{+0%} shred multiplier.",
                     quote: "Leave no traces with this specially-designed shredder that are efficient at shredding top-secret cards! Smaller shred particles means more inflated shred counts!"
                 },
                 n2: {
                     name: "Generational Inheritage",
-                    desc: "{+0%} all faction currency gains.",
+                    desc: "{+0%} all faction currency multiplier.",
                     quote: "TIL my father is a very respected Omega Cards player"
                 },
                 n2a: {
                     name: "Scroll of Flame",
-                    desc: "{+0%} fire power gains.",
+                    desc: "{+0%} fire power gain.",
                     quote: "Chapter 2, Section 18:<br>Your body radiates magic in the form of heat inside your body."
                 },
                 n2b: {
                     name: "Scroll of Waves",
-                    desc: "{+0%} water power gains.",
+                    desc: "{+0%} water power gain.",
                     quote: "Chapter 2, Section 21:<br>Soak your feet in water. Do you feel colder? That's because water can absorb magic faster than any other materials."
                 },
                 n2c: {
                     name: "Scroll of Plants",
-                    desc: "{+0%} leaf power gains.",
+                    desc: "{+0%} leaf power gain.",
                     quote: "Chapter 2, Section 27:<br>Feel the movement of the ground below you. Tiny little movement does matter."
                 },
                 n2d: {
                     name: "Scroll of Light",
-                    desc: "{+0%} sun power gains.",
+                    desc: "{+0%} sun power gain.",
                     quote: "Chapter 2, Section 32:<br>Try to think about your idea of a world everybody would like to live in."
                 },
                 n2e: {
                     name: "Scroll of Tranquillity",
-                    desc: "{+0%} moon power gains.",
+                    desc: "{+0%} moon power gain.",
                     quote: "Chapter 2, Section 36:<br>Close your eyes. Try to ignore all surrounding sounds. Feel the calmness from the soul inside you."
                 },
                 n3: {
@@ -1279,6 +1279,13 @@ let i18nDefault = i18nStrings.en = {
                     name: "Starting Deck",
                     desc: "{+0} base bulk.<br>{+1%} card multiplier.",
                     quote: "Obviously you need a way to properly start your card collecting journey!... Would you like to buy this starter deck?"
+                },
+            },
+            r: {
+                n0: {
+                    name: "Learning by Playing",
+                    desc: "When you sell an account, gain {+0} experience.<br>When you level up a card, gain {+1} experience.",
+                    quote: "What do you think I am? Five?"
                 },
             },
             ex: {
@@ -1333,29 +1340,16 @@ let i18nDefault = i18nStrings.en = {
     },
 
     packs: {
-        standard: {
+        standard_legacy: {
             legacy: {
                 name: "Legacy Expansion Pack",
                 desc: 
                     "Unlock new ways to play with all-new <strong><i>transferrable cards</i></strong>!<br>" +
-                    "Comes with not one, not two, but <strong><i>four</i></strong> exclusive <rarity rarity='ex'></rarity> cards!",
+                    "Comes with not one, not two, but <strong><i>five</i></strong> exclusive <rarity rarity='ex'></rarity> cards!",
                 perks: [
-                    "Four new <rarity rarity='ex'></rarity> cards"
+                    "Five new <rarity rarity='ex'></rarity> cards"
                 ]
             },
-            starter: {
-                name: "Starter Pack",
-                desc: 
-                    "Obtain <rarity rarity='ex'></rarity> <b>Truly Idle</b>, <rarity rarity='ex'></rarity> <b>Shredder</b>, and <rarity rarity='ex'></rarity> <b>pick-it Premium</b> right at the start of the game!<br>" +
-                    "Also includes a whopping {0} bonus points and {1} bonus shreds!",
-                perks: [
-                    "<rarity rarity='ex'></rarity> Truly Idle",
-                    "<rarity rarity='ex'></rarity> Shredder",
-                    "<rarity rarity='ex'></rarity> pick-it Premium",
-                    "{0} points",
-                    "{1} shreds",
-                ]
-            }
         },
     },
     
@@ -1599,15 +1593,15 @@ let i18nDefault = i18nStrings.en = {
         draw: {
             pointsMult: {
                 name: "Point UP",
-                desc: "Point gains are multiplied by {x0:1} for the next {1} draws!",
+                desc: "Point gains are multiplied by {x0:1} for the next {1} cards {drawn}!",
             },
             shredsMult: {
                 name: "Shred UP",
-                desc: "Shred gains are multiplied by {x0:1} for the next {1} draws!",
+                desc: "Shred gains are multiplied by {x0:1} for the next {1} cards {drawn}!",
             },
             factionMult: {
                 name: "Power UP",
-                desc: "Faction power gains are multiplied by {x0:1} for the next {1} draws!",
+                desc: "Faction power gains are multiplied by {x0:1} for the next {1} cards {drawn}!",
             },
         },
         time: {

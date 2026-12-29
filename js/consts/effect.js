@@ -84,6 +84,10 @@ const baseEffect = {
     adFactionBoost: 2,
     adDrawDurationMult: 1,
     adTimeDurationMult: 1,
+
+    money: 5,
+    exp: 100,
+    expLevel: 0,
 }
 
 const flags = {

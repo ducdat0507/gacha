@@ -121,11 +121,6 @@ tabs.marketplace = {
 
         if (this.subtab == "ingame") {
 
-            let packs = ["standard"];
-            if (flags.unlocked.legacy) {
-                packs.unshift("standard_legacy");
-            }
-
             let adVisible = flags.unlocked.ad;
             this.elms.adHead.style.display = this.elms.adList.style.display = 
                 adVisible ? "" : "none";
@@ -153,7 +148,9 @@ tabs.marketplace = {
             this.elms.packHead.style.display = this.elms.packList.style.display = 
                 packVisible ? "" : "none";
             if (packVisible) {
-                this.updatePacks("standard", this.elms.packList, (pack, data) => {
+                let packs = ["standard", "standard_legacy"];
+
+                this.updatePacks(packs, this.elms.packList, (pack, id, data) => {
                     return (!data.condition || data.condition());
                 })
             } else {
@@ -164,6 +161,11 @@ tabs.marketplace = {
             this.elms.cardHead.style.display = this.elms.cardList.style.display = 
                 cardVisible ? "" : "none";
             if (cardVisible) {
+                let packs = ["standard"];
+                if (flags.unlocked.legacy) {
+                    packs.unshift("standard_legacy");
+                }
+
                 this.updateCards(packs, "ex", this.elms.cardList, (pack, rarity, id, data) => {
                     return !hasCard(pack, rarity, id) && (!data.available || data.available()) && (!data.condition || data.condition());
                 });
@@ -267,13 +269,16 @@ tabs.marketplace = {
         return div;
     },
     
-    updatePacks(pack, list, packCondition) {
+    updatePacks(ids, list, packCondition) {
         let destroyingPacks = {...this.packs};
         let packList = [];
-        for (let id in packs[pack]) {
+        for (let pack of ids) for (let id in packs[pack]) {
             let data = packs[pack][id];
-            if (packCondition(pack, data)) packList.push([pack, id]);
+            console.log(pack, id, data);
+            if (packCondition(pack, id, data)) packList.push([pack, id]);
         }
+
+        console.log(packs, packList);
 
         for (let packDef of packList) {
             let [pack, id] = packDef;
