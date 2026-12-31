@@ -1032,10 +1032,15 @@ const cards = {
                 effectors: {}
             },
             "detail": {
-                available: () => !hasCard("standard_legacy", "ex", "pickit"),
-                condition: () => game.cards.standard?.ur,
+                condition: () => {
+                    if (game.stats.accountsSold > 0) return hasCard("standard", "r", "c1")
+                    return game.cards.standard?.ur
+                },
                 crown: true,
-                buyCost: [100000, "sun"],
+                buyCost: () => {
+                    if (game.stats.accountsSold > 0) return [1e10, "shreds"]
+                    return [100000, "sun"]
+                },
                 effects: [],
                 effectors: {}
             },

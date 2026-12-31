@@ -148,7 +148,8 @@ format.chance = (chance) => {
     if (notation == "odds") {
         return str.format.chance.fraction(_number(1), _number(format(1 / chance)));
     } else {
-        let precision = Math.max(2, Math.ceil(-Math.log10(chance)))
+        let precision = Math.min(Math.max(2, Math.ceil(-Math.log10(chance))), 10)
+        if (chance == 0) precision = 2;
         return _number(str.format.chance.percent(format(chance * 100, precision)));
     } 
 }

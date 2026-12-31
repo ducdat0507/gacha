@@ -721,9 +721,10 @@ function getTotalStars(pack) {
     for (let rarity in game.cards[pack]) {
         for (let id in game.cards[pack][rarity]) {
             let data = cards[pack][rarity][id];
-            count.levels += data.level || 0;
+            let status = game.cards[pack][rarity][id];
+            count.levels += status.level || 0;
             if (data.crown) count.crowns++;
-            else count.stars += game.cards[pack][rarity][id].stars;
+            else count.stars += status.stars;
         }
     }
     
